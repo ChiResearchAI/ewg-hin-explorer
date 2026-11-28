@@ -1,0 +1,1767 @@
+[
+ {
+  "rank": "22",
+  "score": 2.11,
+  "fatal": "4",
+  "si": "22",
+  "name": "Jennings Station Rd",
+  "extents": "West Florissant Ave to MO 115",
+  "length": 2.65,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug",
+   "Distraction"
+  ],
+  "bin": 2,
+  "observed": 7,
+  "expected": 3.2222222222222223,
+  "excess": 3.7777777777777777
+ },
+ {
+  "rank": "93",
+  "score": 1.04,
+  "fatal": "2",
+  "si": "10",
+  "name": "US 67 Mississippi River to St Charels St",
+  "extents": "",
+  "length": 2.51,
+  "county": "St. Charles",
+  "tags": [
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug"
+  ],
+  "bin": 9,
+  "observed": 4,
+  "expected": 1.222222222222222,
+  "excess": 2.7777777777777777
+ },
+ {
+  "rank": "15",
+  "score": 2.35,
+  "fatal": "7",
+  "si": "23",
+  "name": "Airport Rd",
+  "extents": "James S McDonnell Blvd to Florissant Road",
+  "length": 2.85,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug",
+   "Distraction"
+  ],
+  "bin": 1,
+  "observed": 7,
+  "expected": 4.6,
+  "excess": 2.4000000000000004
+ },
+ {
+  "rank": "2",
+  "score": 4.4,
+  "fatal": "12",
+  "si": "28",
+  "name": "MO 367 (Lewis and Clark Blvd)",
+  "extents": "Northumberland Dr to City/County Line",
+  "length": 2.09,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug",
+   "Distraction"
+  ],
+  "bin": 0,
+  "observed": 7,
+  "expected": 4.9,
+  "excess": 2.0999999999999996
+ },
+ {
+  "rank": "66",
+  "score": 1.24,
+  "fatal": "5",
+  "si": "8",
+  "name": "US 61 Lincoln Co Line to N. Point Prairie Rd/ Farris Rd",
+  "extents": "",
+  "length": 2.5,
+  "county": "St. Charles",
+  "tags": [
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use"
+  ],
+  "bin": 6,
+  "observed": 3,
+  "expected": 1.0,
+  "excess": 2.0
+ },
+ {
+  "rank": "36",
+  "score": 1.55,
+  "fatal": "5",
+  "si": "14",
+  "name": "MO 180 (St. Charles Rock Rd)",
+  "extents": "Normandy Dr to Brown Rd",
+  "length": 2.78,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug"
+  ],
+  "bin": 3,
+  "observed": 5,
+  "expected": 3.1,
+  "excess": 1.9
+ },
+ {
+  "rank": "43",
+  "score": 1.41,
+  "fatal": "2",
+  "si": "16",
+  "name": "Union Blvd",
+  "extents": "Northland Ave to Grand Dr",
+  "length": 2.7,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 4,
+  "observed": 4,
+  "expected": 2.5555555555555554,
+  "excess": 1.4444444444444446
+ },
+ {
+  "rank": "44",
+  "score": 1.4,
+  "fatal": "2",
+  "si": "8",
+  "name": "Cass Ave",
+  "extents": "1st St to 20th St",
+  "length": 1.57,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Distraction"
+  ],
+  "bin": 4,
+  "observed": 4,
+  "expected": 2.5555555555555554,
+  "excess": 1.4444444444444446
+ },
+ {
+  "rank": "52",
+  "score": 1.35,
+  "fatal": "1",
+  "si": "15",
+  "name": "MO 30 (Gravois Rd)",
+  "extents": "S Spring Ave to Dahlia Ave",
+  "length": 2.43,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Fail to Yield"
+  ],
+  "bin": 5,
+  "observed": 3,
+  "expected": 1.9,
+  "excess": 1.1
+ },
+ {
+  "rank": "53",
+  "score": 1.35,
+  "fatal": "2",
+  "si": "15",
+  "name": "IL 157 (Camp Jackson Rd)",
+  "extents": "IL 3/Mississippi Ave to I-255",
+  "length": 2.67,
+  "county": "St. Clair",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Fail to Yield"
+  ],
+  "bin": 5,
+  "observed": 3,
+  "expected": 1.9,
+  "excess": 1.1
+ },
+ {
+  "rank": "58",
+  "score": 1.29,
+  "fatal": "2",
+  "si": "8",
+  "name": "Collinsville Rd",
+  "extents": "Black Ln/Fairmont Ave to Sand Prairie Rd",
+  "length": 1.71,
+  "county": "Madison",
+  "tags": [
+   "Pedestrian",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 5,
+  "observed": 3,
+  "expected": 1.9,
+  "excess": 1.1
+ },
+ {
+  "rank": "3",
+  "score": 3.53,
+  "fatal": "14",
+  "si": "30",
+  "name": "Halls Ferry Rd",
+  "extents": "Halls Ferry Cir to Empire Dr",
+  "length": 2.89,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug"
+  ],
+  "bin": 0,
+  "observed": 6,
+  "expected": 4.9,
+  "excess": 1.0999999999999996
+ },
+ {
+  "rank": "5",
+  "score": 3.29,
+  "fatal": "6",
+  "si": "27",
+  "name": "West Florissant Ave",
+  "extents": "Thatcher Ave to Solway Ave",
+  "length": 2.19,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug"
+  ],
+  "bin": 0,
+  "observed": 6,
+  "expected": 4.9,
+  "excess": 1.0999999999999996
+ },
+ {
+  "rank": "10",
+  "score": 2.47,
+  "fatal": "9",
+  "si": "17",
+  "name": "Chambers Rod Elizabeth Ave to Winkler Dr",
+  "extents": "",
+  "length": 2.45,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug"
+  ],
+  "bin": 0,
+  "observed": 6,
+  "expected": 4.9,
+  "excess": 1.0999999999999996
+ },
+ {
+  "rank": "60",
+  "score": 1.28,
+  "fatal": "0",
+  "si": "16",
+  "name": "MO 267 (Lemay Ferry Rd)",
+  "extents": "Covington Manor Ln to Salem School Rd",
+  "length": 2.51,
+  "county": "St. Louis County",
+  "tags": [
+   "Fail to Yield",
+   "Alcohol/Drug"
+  ],
+  "bin": 6,
+  "observed": 2,
+  "expected": 1.0,
+  "excess": 1.0
+ },
+ {
+  "rank": "62",
+  "score": 1.25,
+  "fatal": "3",
+  "si": "12",
+  "name": "MO D (Page Blvd)/ Dr",
+  "extents": "MLK Taylor Ave to T.E. Huntley Ave",
+  "length": 2.63,
+  "county": "City of St. Louis",
+  "tags": [
+   "Underserved",
+   "Speeding"
+  ],
+  "bin": 6,
+  "observed": 2,
+  "expected": 1.0,
+  "excess": 1.0
+ },
+ {
+  "rank": "78",
+  "score": 1.16,
+  "fatal": "4",
+  "si": "11",
+  "name": "IL 3 (Admiral Pkwy) Palmer Road to Carl St",
+  "extents": "",
+  "length": 2.93,
+  "county": "Monroe",
+  "tags": [
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 8,
+  "observed": 2,
+  "expected": 1.0,
+  "excess": 1.0
+ },
+ {
+  "rank": "82",
+  "score": 1.09,
+  "fatal": "3",
+  "si": "11",
+  "name": "Grand Blvd",
+  "extents": "Tholozan Ave to Holly Hills Ave",
+  "length": 2.85,
+  "county": "City of St. Louis",
+  "tags": [
+   "Underserved",
+   "Speeding"
+  ],
+  "bin": 8,
+  "observed": 2,
+  "expected": 1.0,
+  "excess": 1.0
+ },
+ {
+  "rank": "86",
+  "score": 1.07,
+  "fatal": "2",
+  "si": "14",
+  "name": "Halls Ferry Rd US 67 to West Florissant Ave",
+  "extents": "",
+  "length": 3.16,
+  "county": "St. Louis County",
+  "tags": [
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 8,
+  "observed": 2,
+  "expected": 1.0,
+  "excess": 1.0
+ },
+ {
+  "rank": "35",
+  "score": 1.69,
+  "fatal": "3",
+  "si": "17",
+  "name": "IL 3 (Mississippi Ave)",
+  "extents": "Jerome Ln to St. Monica Dr/Ruby St",
+  "length": 2.54,
+  "county": "St. Clair",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 3,
+  "observed": 4,
+  "expected": 3.1,
+  "excess": 0.8999999999999999
+ },
+ {
+  "rank": "88",
+  "score": 1.06,
+  "fatal": "1",
+  "si": "10",
+  "name": "MO 267 (Lemay Ferry Rd)",
+  "extents": "River City Casino Blvd to Dumont Pl",
+  "length": 2.15,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Speeding"
+  ],
+  "bin": 9,
+  "observed": 2,
+  "expected": 1.222222222222222,
+  "excess": 0.7777777777777779
+ },
+ {
+  "rank": "89",
+  "score": 1.06,
+  "fatal": "0",
+  "si": "9",
+  "name": "Brown St/Milton Rd/ Come In Pl",
+  "extents": "Dorothy Ave to Broadway",
+  "length": 1.7,
+  "county": "Madison",
+  "tags": [
+   "Speeding",
+   "Improper Lane Use"
+  ],
+  "bin": 9,
+  "observed": 2,
+  "expected": 1.222222222222222,
+  "excess": 0.7777777777777779
+ },
+ {
+  "rank": "21",
+  "score": 2.11,
+  "fatal": "7",
+  "si": "22",
+  "name": "Grand Blvd",
+  "extents": "Montgomery St to Hall St",
+  "length": 2.99,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 2,
+  "observed": 4,
+  "expected": 3.2222222222222223,
+  "excess": 0.7777777777777777
+ },
+ {
+  "rank": "24",
+  "score": 2.06,
+  "fatal": "5",
+  "si": "21",
+  "name": "MO D (Page Blvd)",
+  "extents": "Laurel St to Taylor Ave",
+  "length": 2.77,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 2,
+  "observed": 4,
+  "expected": 3.2222222222222223,
+  "excess": 0.7777777777777777
+ },
+ {
+  "rank": "70",
+  "score": 1.2,
+  "fatal": "5",
+  "si": "9",
+  "name": "MO D (Page Ave)",
+  "extents": "Dusky Dr to Burns Ave",
+  "length": 2.75,
+  "county": "St. Louis County",
+  "tags": [
+   "Speeding",
+   "Alcohol/Drug"
+  ],
+  "bin": 7,
+  "observed": 2,
+  "expected": 1.3333333333333333,
+  "excess": 0.6666666666666667
+ },
+ {
+  "rank": "73",
+  "score": 1.18,
+  "fatal": "5",
+  "si": "11",
+  "name": "MO Route 30 Ridge",
+  "extents": "Point Dr to Upper Byrnes Mill Rd",
+  "length": 3.13,
+  "county": "Jefferson",
+  "tags": [
+   "Fail to Yield",
+   "Distraction"
+  ],
+  "bin": 7,
+  "observed": 2,
+  "expected": 1.3333333333333333,
+  "excess": 0.6666666666666667
+ },
+ {
+  "rank": "74",
+  "score": 1.17,
+  "fatal": "1",
+  "si": "15",
+  "name": "MO Route 30 Delores Dr to Little Brennan Rd",
+  "extents": "",
+  "length": 2.82,
+  "county": "Jefferson",
+  "tags": [
+   "Improper Lane Use",
+   "Alcohol/Drug"
+  ],
+  "bin": 7,
+  "observed": 2,
+  "expected": 1.3333333333333333,
+  "excess": 0.6666666666666667
+ },
+ {
+  "rank": "75",
+  "score": 1.17,
+  "fatal": "3",
+  "si": "4",
+  "name": "Reavis Barracks Rd",
+  "extents": "Telegraph Rd to Green Park Rd",
+  "length": 1.46,
+  "county": "St. Louis County",
+  "tags": [
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 7,
+  "observed": 2,
+  "expected": 1.3333333333333333,
+  "excess": 0.6666666666666667
+ },
+ {
+  "rank": "41",
+  "score": 1.46,
+  "fatal": "2",
+  "si": "17",
+  "name": "Union Blvd",
+  "extents": "West Florissant Ave to Northland Ave",
+  "length": 2.73,
+  "county": "City of St. Louis",
+  "tags": [
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 4,
+  "observed": 3,
+  "expected": 2.5555555555555554,
+  "excess": 0.44444444444444464
+ },
+ {
+  "rank": "47",
+  "score": 1.37,
+  "fatal": "1",
+  "si": "17",
+  "name": "MO 94 Friedens/Zumbehl to Kingshigway/ Lindenwood",
+  "extents": "",
+  "length": 2.71,
+  "county": "St. Charles",
+  "tags": [
+   "Speeding",
+   "Improper Lane Use",
+   "Alcohol/Drug"
+  ],
+  "bin": 4,
+  "observed": 3,
+  "expected": 2.5555555555555554,
+  "excess": 0.44444444444444464
+ },
+ {
+  "rank": "11",
+  "score": 2.47,
+  "fatal": "2",
+  "si": "34",
+  "name": "Kingshighway Blvd",
+  "extents": "Cote Brilliante Ave to I-64 WB Ramps",
+  "length": 2.99,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Distraction"
+  ],
+  "bin": 1,
+  "observed": 5,
+  "expected": 4.6,
+  "excess": 0.40000000000000036
+ },
+ {
+  "rank": "14",
+  "score": 2.36,
+  "fatal": "6",
+  "si": "17",
+  "name": "MO 367 (Lewis and Clark Blvd) I-270 to Northumberland Dr",
+  "extents": "",
+  "length": 2.21,
+  "county": "St. Louis County",
+  "tags": [
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug"
+  ],
+  "bin": 1,
+  "observed": 5,
+  "expected": 4.6,
+  "excess": 0.40000000000000036
+ },
+ {
+  "rank": "18",
+  "score": 2.28,
+  "fatal": "3",
+  "si": "21",
+  "name": "Chambers Rd Green Valley",
+  "extents": "Dr to Fonda Dr",
+  "length": 2.24,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Distraction"
+  ],
+  "bin": 1,
+  "observed": 5,
+  "expected": 4.6,
+  "excess": 0.40000000000000036
+ },
+ {
+  "rank": "20",
+  "score": 2.14,
+  "fatal": "3",
+  "si": "27",
+  "name": "MO U (Lucas & Hunt Rd)",
+  "extents": "West Florissant Ave to Woodrow Ave",
+  "length": 2.94,
+  "county": "St. Louis County",
+  "tags": [
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Alcohol/Drug"
+  ],
+  "bin": 1,
+  "observed": 5,
+  "expected": 4.6,
+  "excess": 0.40000000000000036
+ },
+ {
+  "rank": "49",
+  "score": 1.36,
+  "fatal": "1",
+  "si": "18",
+  "name": "Bellefontaine Rd",
+  "extents": "Shepley Dr to Raford Ct",
+  "length": 2.87,
+  "county": "St. Louis County",
+  "tags": [
+   "Underserved",
+   "Speeding"
+  ],
+  "bin": 5,
+  "observed": 2,
+  "expected": 1.9,
+  "excess": 0.10000000000000009
+ },
+ {
+  "rank": "54",
+  "score": 1.33,
+  "fatal": "5",
+  "si": "11",
+  "name": "Florissant Ave",
+  "extents": "Grand Blvd to Blair Ave",
+  "length": 2.77,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved"
+  ],
+  "bin": 5,
+  "observed": 2,
+  "expected": 1.9,
+  "excess": 0.10000000000000009
+ },
+ {
+  "rank": "55",
+  "score": 1.31,
+  "fatal": "1",
+  "si": "16",
+  "name": "State St",
+  "extents": "37th St to 69th St",
+  "length": 2.68,
+  "county": "St. Clair",
+  "tags": [
+   "Underserved",
+   "Speeding"
+  ],
+  "bin": 5,
+  "observed": 2,
+  "expected": 1.9,
+  "excess": 0.10000000000000009
+ },
+ {
+  "rank": "1",
+  "score": 5.28,
+  "fatal": "9",
+  "si": "34",
+  "name": "West Florissant Ave",
+  "extents": "Acme Ave to Emerson Ave",
+  "length": 1.8,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use"
+  ],
+  "bin": 0,
+  "observed": 5,
+  "expected": 4.9,
+  "excess": 0.09999999999999964
+ },
+ {
+  "rank": "9",
+  "score": 2.63,
+  "fatal": "6",
+  "si": "24",
+  "name": "West Florissant Ave",
+  "extents": "Halls Ferry Rd to Thatcher Ave",
+  "length": 2.5,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Improper Lane Use"
+  ],
+  "bin": 0,
+  "observed": 5,
+  "expected": 4.9,
+  "excess": 0.09999999999999964
+ },
+ {
+  "rank": "61",
+  "score": 1.27,
+  "fatal": "2",
+  "si": "11",
+  "name": "MO 366 (Chippewa St)",
+  "extents": "Ridgewood Ave to Compton Ave",
+  "length": 2.2,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian"
+  ],
+  "bin": 6,
+  "observed": 1,
+  "expected": 1.0,
+  "excess": 0.0
+ },
+ {
+  "rank": "64",
+  "score": 1.25,
+  "fatal": "2",
+  "si": "14",
+  "name": "State St",
+  "extents": "MLK Dr to 37th St",
+  "length": 2.73,
+  "county": "St. Clair",
+  "tags": [
+   "Speeding"
+  ],
+  "bin": 6,
+  "observed": 1,
+  "expected": 1.0,
+  "excess": 0.0
+ },
+ {
+  "rank": "65",
+  "score": 1.24,
+  "fatal": "0",
+  "si": "17",
+  "name": "MO 21 I-270 to Southmore Hills Dr",
+  "extents": "",
+  "length": 2.74,
+  "county": "St. Louis County",
+  "tags": [
+   "Fail to Yield"
+  ],
+  "bin": 6,
+  "observed": 1,
+  "expected": 1.0,
+  "excess": 0.0
+ },
+ {
+  "rank": "79",
+  "score": 1.15,
+  "fatal": "6",
+  "si": "20",
+  "name": "MO 231 (Telegraph Rd/Kingston) S Broadway to Golden Valley Dr",
+  "extents": "",
+  "length": 3.75,
+  "county": "St. Louis County",
+  "tags": [
+   "Fail to Yield"
+  ],
+  "bin": 8,
+  "observed": 1,
+  "expected": 1.0,
+  "excess": 0.0
+ },
+ {
+  "rank": "81",
+  "score": 1.12,
+  "fatal": "0",
+  "si": "14",
+  "name": "MO A (Veterans Memorial Blvd) US 61-67 to Pounds Rd",
+  "extents": "",
+  "length": 2.47,
+  "county": "Jefferson",
+  "tags": [
+   "Fail to Yield"
+  ],
+  "bin": 8,
+  "observed": 1,
+  "expected": 1.0,
+  "excess": 0.0
+ },
+ {
+  "rank": "83",
+  "score": 1.09,
+  "fatal": "1",
+  "si": "15",
+  "name": "MO Route 30 Little Brennan Rd to Ridge Point Dr",
+  "extents": "",
+  "length": 3.04,
+  "county": "Jefferson",
+  "tags": [
+   "Improper Lane Use"
+  ],
+  "bin": 8,
+  "observed": 1,
+  "expected": 1.0,
+  "excess": 0.0
+ },
+ {
+  "rank": "87",
+  "score": 1.07,
+  "fatal": "2",
+  "si": "11",
+  "name": "Pontoon Rd",
+  "extents": "Lewis and Clark Blvd to Maryville Rd",
+  "length": 2.62,
+  "county": "Madison",
+  "tags": [
+   "Fail to Yield"
+  ],
+  "bin": 8,
+  "observed": 1,
+  "expected": 1.0,
+  "excess": 0.0
+ },
+ {
+  "rank": "30",
+  "score": 1.85,
+  "fatal": "7",
+  "si": "18",
+  "name": "Broadway Riverview Blvd to Humboldt Ave",
+  "extents": "",
+  "length": 3.08,
+  "county": "City of St. Louis",
+  "tags": [
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 3,
+  "observed": 3,
+  "expected": 3.1,
+  "excess": -0.10000000000000009
+ },
+ {
+  "rank": "32",
+  "score": 1.77,
+  "fatal": "4",
+  "si": "17",
+  "name": "MO 180 (St. Charles Rock Rd)",
+  "extents": "Industrial Rd to Brown Rd",
+  "length": 2.6,
+  "county": "St. Louis County",
+  "tags": [
+   "Underserved",
+   "Speeding",
+   "Alcohol/Drug"
+  ],
+  "bin": 3,
+  "observed": 3,
+  "expected": 3.1,
+  "excess": -0.10000000000000009
+ },
+ {
+  "rank": "33",
+  "score": 1.75,
+  "fatal": "4",
+  "si": "19",
+  "name": "Bellefontaine Rd",
+  "extents": "Pattern Dr to Coburg Lands Dr",
+  "length": 2.86,
+  "county": "St. Louis County",
+  "tags": [
+   "Underserved",
+   "Improper Lane Use",
+   "Distraction"
+  ],
+  "bin": 3,
+  "observed": 3,
+  "expected": 3.1,
+  "excess": -0.10000000000000009
+ },
+ {
+  "rank": "34",
+  "score": 1.73,
+  "fatal": "5",
+  "si": "14",
+  "name": "North Hanley Rd I-270 to Airport Rd",
+  "extents": "",
+  "length": 2.49,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 3,
+  "observed": 3,
+  "expected": 3.1,
+  "excess": -0.10000000000000009
+ },
+ {
+  "rank": "37",
+  "score": 1.55,
+  "fatal": "4",
+  "si": "16",
+  "name": "Broadway Ferry St to Keber Ave",
+  "extents": "",
+  "length": 2.85,
+  "county": "City of St. Louis",
+  "tags": [
+   "Underserved",
+   "Speeding",
+   "Improper Lane Use"
+  ],
+  "bin": 3,
+  "observed": 3,
+  "expected": 3.1,
+  "excess": -0.10000000000000009
+ },
+ {
+  "rank": "38",
+  "score": 1.51,
+  "fatal": "7",
+  "si": "10",
+  "name": "US 67 S Buck Creek",
+  "extents": "Rd to Montauk Dr",
+  "length": 2.72,
+  "county": "Jefferson",
+  "tags": [
+   "Fail to Yield",
+   "Improper Lane Use",
+   "Distraction"
+  ],
+  "bin": 3,
+  "observed": 3,
+  "expected": 3.1,
+  "excess": -0.10000000000000009
+ },
+ {
+  "rank": "90",
+  "score": 1.04,
+  "fatal": "0",
+  "si": "14",
+  "name": "IL 203 (Edwardsville Rd) Kirkpatrick Homes to Gillespie St",
+  "extents": "",
+  "length": 2.68,
+  "county": "Madison",
+  "tags": [
+   "Speeding"
+  ],
+  "bin": 9,
+  "observed": 1,
+  "expected": 1.222222222222222,
+  "excess": -0.2222222222222221
+ },
+ {
+  "rank": "92",
+  "score": 1.04,
+  "fatal": "1",
+  "si": "14",
+  "name": "US 61 (Jeff Co Blvd) County Limit to Collier Dr",
+  "extents": "",
+  "length": 2.99,
+  "county": "Jefferson",
+  "tags": [
+   "Fail to Yield"
+  ],
+  "bin": 9,
+  "observed": 1,
+  "expected": 1.222222222222222,
+  "excess": -0.2222222222222221
+ },
+ {
+  "rank": "96",
+  "score": 1.0,
+  "fatal": "2",
+  "si": "11",
+  "name": "MO 231 (Telegraph Rd) Golden Valley",
+  "extents": "Dr to Erb Rd",
+  "length": 2.79,
+  "county": "St. Louis County",
+  "tags": [
+   "Fail to Yield"
+  ],
+  "bin": 9,
+  "observed": 1,
+  "expected": 1.222222222222222,
+  "excess": -0.2222222222222221
+ },
+ {
+  "rank": "25",
+  "score": 2.01,
+  "fatal": "4",
+  "si": "22",
+  "name": "Halls Ferry Rd",
+  "extents": "Satiris Dr to Capitol Dr",
+  "length": 2.79,
+  "county": "St. Louis County",
+  "tags": [
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 2,
+  "observed": 3,
+  "expected": 3.2222222222222223,
+  "excess": -0.22222222222222232
+ },
+ {
+  "rank": "27",
+  "score": 1.94,
+  "fatal": "4",
+  "si": "22",
+  "name": "MO D (Page Ave)",
+  "extents": "Kratky Rd to Burns Ave",
+  "length": 2.89,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 2,
+  "observed": 3,
+  "expected": 3.2222222222222223,
+  "excess": -0.22222222222222232
+ },
+ {
+  "rank": "69",
+  "score": 1.21,
+  "fatal": "2",
+  "si": "12",
+  "name": "Broadway Iron St to River City Casino Blvd",
+  "extents": "",
+  "length": 2.48,
+  "county": "City of St. Louis",
+  "tags": [
+   "Fail to Yield"
+  ],
+  "bin": 7,
+  "observed": 1,
+  "expected": 1.3333333333333333,
+  "excess": -0.33333333333333326
+ },
+ {
+  "rank": "71",
+  "score": 1.19,
+  "fatal": "2",
+  "si": "13",
+  "name": "US 67 (Lindbergh Blvd) Washington St/",
+  "extents": "Charbonier Rd to Utz Dr",
+  "length": 2.69,
+  "county": "St. Louis County",
+  "tags": [
+   "Fail to Yield"
+  ],
+  "bin": 7,
+  "observed": 1,
+  "expected": 1.3333333333333333,
+  "excess": -0.33333333333333326
+ },
+ {
+  "rank": "72",
+  "score": 1.19,
+  "fatal": "1",
+  "si": "15",
+  "name": "Kingshighway Blvd",
+  "extents": "Fyler Ave to MO 30",
+  "length": 2.77,
+  "county": "City of St. Louis",
+  "tags": [
+   "Improper Lane Use"
+  ],
+  "bin": 7,
+  "observed": 1,
+  "expected": 1.3333333333333333,
+  "excess": -0.33333333333333326
+ },
+ {
+  "rank": "77",
+  "score": 1.16,
+  "fatal": "2",
+  "si": "11",
+  "name": "Goodfellow Blvd",
+  "extents": "Halls Ferry Cir to Sherry Ave",
+  "length": 2.42,
+  "county": "City of St. Louis",
+  "tags": [
+   "Speeding"
+  ],
+  "bin": 7,
+  "observed": 1,
+  "expected": 1.3333333333333333,
+  "excess": -0.33333333333333326
+ },
+ {
+  "rank": "10",
+  "score": 1.49,
+  "fatal": "1",
+  "si": "7",
+  "name": "MO 100 (Chouteau Ave)",
+  "extents": "3rd St to 18th St",
+  "length": 1.14,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved"
+  ],
+  "bin": 4,
+  "observed": 2,
+  "expected": 2.5555555555555554,
+  "excess": -0.5555555555555554
+ },
+ {
+  "rank": "42",
+  "score": 1.41,
+  "fatal": "1",
+  "si": "8",
+  "name": "Graham Blvd",
+  "extents": "Reeb Ln to I-270",
+  "length": 1.35,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Fail to Yield"
+  ],
+  "bin": 4,
+  "observed": 2,
+  "expected": 2.5555555555555554,
+  "excess": -0.5555555555555554
+ },
+ {
+  "rank": "46",
+  "score": 1.37,
+  "fatal": "3",
+  "si": "16",
+  "name": "W State Route 161 Pheasantwood Ct/",
+  "extents": "Hanna Dr to Prospect St/Wedegewood",
+  "length": 3.0,
+  "county": "St. Clair",
+  "tags": [
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 4,
+  "observed": 2,
+  "expected": 2.5555555555555554,
+  "excess": -0.5555555555555554
+ },
+ {
+  "rank": "48",
+  "score": 1.36,
+  "fatal": "4",
+  "si": "11",
+  "name": "Hall St",
+  "extents": "Riverview Dr to Aurora Ave",
+  "length": 2.5,
+  "county": "City of St. Louis",
+  "tags": [
+   "Underserved",
+   "Speeding"
+  ],
+  "bin": 4,
+  "observed": 2,
+  "expected": 2.5555555555555554,
+  "excess": -0.5555555555555554
+ },
+ {
+  "rank": "12",
+  "score": 2.38,
+  "fatal": "4",
+  "si": "25",
+  "name": "MO U (Lucas & Hunt Rd)",
+  "extents": "Halls Ferry Rd to West Florissant Ave",
+  "length": 2.6,
+  "county": "St. Louis County",
+  "tags": [
+   "Underserved",
+   "Speeding",
+   "Fail to Yield",
+   "Alcohol/Drug"
+  ],
+  "bin": 1,
+  "observed": 4,
+  "expected": 4.6,
+  "excess": -0.5999999999999996
+ },
+ {
+  "rank": "13",
+  "score": 2.38,
+  "fatal": "2",
+  "si": "23",
+  "name": "West Florissant Ave",
+  "extents": "Woodstock Rd to Acme Ave",
+  "length": 2.18,
+  "county": "St. Louis County",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 1,
+  "observed": 4,
+  "expected": 4.6,
+  "excess": -0.5999999999999996
+ },
+ {
+  "rank": "16",
+  "score": 2.32,
+  "fatal": "4",
+  "si": "27",
+  "name": "Grand Blvd",
+  "extents": "Montgomery St to Rutger St",
+  "length": 2.84,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 1,
+  "observed": 4,
+  "expected": 4.6,
+  "excess": -0.5999999999999996
+ },
+ {
+  "rank": "17",
+  "score": 2.29,
+  "fatal": "5",
+  "si": "20",
+  "name": "MO 30 (Gravois Rd)",
+  "extents": "Charless St to Bamberger Ave",
+  "length": 2.42,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 1,
+  "observed": 4,
+  "expected": 4.6,
+  "excess": -0.5999999999999996
+ },
+ {
+  "rank": "50",
+  "score": 1.35,
+  "fatal": "2",
+  "si": "11",
+  "name": "Broadway Cass Ave to MO 100 (Chouteau Ave)",
+  "extents": "",
+  "length": 2.07,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian"
+  ],
+  "bin": 5,
+  "observed": 1,
+  "expected": 1.9,
+  "excess": -0.8999999999999999
+ },
+ {
+  "rank": "51",
+  "score": 1.35,
+  "fatal": "2",
+  "si": "10",
+  "name": "Fourth St",
+  "extents": "N Broadway/Lumiere Place Blvd to Convent St",
+  "length": 1.92,
+  "county": "City of St. Louis",
+  "tags": [
+   "Speeding"
+  ],
+  "bin": 5,
+  "observed": 1,
+  "expected": 1.9,
+  "excess": -0.8999999999999999
+ },
+ {
+  "rank": "56",
+  "score": 1.29,
+  "fatal": "2",
+  "si": "15",
+  "name": "MO 180 (St. Charles Rock Rd)",
+  "extents": "Little Flower Ln to I-70 WB Ramps",
+  "length": 2.79,
+  "county": "St. Louis County",
+  "tags": [
+   "Fail to Yield"
+  ],
+  "bin": 5,
+  "observed": 1,
+  "expected": 1.9,
+  "excess": -0.8999999999999999
+ },
+ {
+  "rank": "57",
+  "score": 1.29,
+  "fatal": "3",
+  "si": "12",
+  "name": "West Florissant Ave",
+  "extents": "Emerson Ave to Alice Ave",
+  "length": 2.56,
+  "county": "City of St. Louis",
+  "tags": [
+   "Speeding"
+  ],
+  "bin": 5,
+  "observed": 1,
+  "expected": 1.9,
+  "excess": -0.8999999999999999
+ },
+ {
+  "rank": "4",
+  "score": 3.48,
+  "fatal": "4",
+  "si": "29",
+  "name": "MO 115 (Natural Bridge)",
+  "extents": "Shreve Ave to Prairie Ave",
+  "length": 2.01,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Improper Lane Use"
+  ],
+  "bin": 0,
+  "observed": 4,
+  "expected": 4.9,
+  "excess": -0.9000000000000004
+ },
+ {
+  "rank": "6",
+  "score": 2.93,
+  "fatal": "5",
+  "si": "35",
+  "name": "Kingshighway Blvd",
+  "extents": "West Florissant Ave to Cote Brilliante Ave",
+  "length": 2.9,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 0,
+  "observed": 4,
+  "expected": 4.9,
+  "excess": -0.9000000000000004
+ },
+ {
+  "rank": "7",
+  "score": 2.89,
+  "fatal": "8",
+  "si": "20",
+  "name": "MO 115 (Natural Bridge)",
+  "extents": "Shreve Ave to Chevrolet Ave/ Hamilton Ave",
+  "length": 2.21,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Underserved",
+   "Speeding",
+   "Fail to Yield"
+  ],
+  "bin": 0,
+  "observed": 4,
+  "expected": 4.9,
+  "excess": -0.9000000000000004
+ },
+ {
+  "rank": "59",
+  "score": 1.29,
+  "fatal": "3",
+  "si": "14",
+  "name": "Grand Blvd",
+  "extents": "Rutger St to Tholozan Ave",
+  "length": 2.88,
+  "county": "City of St. Louis",
+  "tags": [],
+  "bin": 6,
+  "observed": 0,
+  "expected": 1.0,
+  "excess": -1.0
+ },
+ {
+  "rank": "63",
+  "score": 1.25,
+  "fatal": "3",
+  "si": "14",
+  "name": "Eads Bridge/IL15 (E Broadway) 18 St to MO/IL Line",
+  "extents": "",
+  "length": 2.96,
+  "county": "St. Clair",
+  "tags": [],
+  "bin": 6,
+  "observed": 0,
+  "expected": 1.0,
+  "excess": -1.0
+ },
+ {
+  "rank": "67",
+  "score": 1.23,
+  "fatal": "4",
+  "si": "12",
+  "name": "Kingshighway Blvd I-64 WB Ramps to Fyler Ave",
+  "extents": "",
+  "length": 2.93,
+  "county": "City of St. Louis",
+  "tags": [],
+  "bin": 6,
+  "observed": 0,
+  "expected": 1.0,
+  "excess": -1.0
+ },
+ {
+  "rank": "68",
+  "score": 1.22,
+  "fatal": "2",
+  "si": "14",
+  "name": "W State Route 161 Carson Dr to Pheasantwood Ct/ Hanna Dr",
+  "extents": "",
+  "length": 2.78,
+  "county": "St. Clair",
+  "tags": [],
+  "bin": 6,
+  "observed": 0,
+  "expected": 1.0,
+  "excess": -1.0
+ },
+ {
+  "rank": "80",
+  "score": 1.13,
+  "fatal": "2",
+  "si": "10",
+  "name": "Goodfellow Blvd",
+  "extents": "Terry Ave to Delmar Blvd",
+  "length": 2.31,
+  "county": "City of St. Louis",
+  "tags": [],
+  "bin": 8,
+  "observed": 0,
+  "expected": 1.0,
+  "excess": -1.0
+ },
+ {
+  "rank": "84",
+  "score": 1.08,
+  "fatal": "7",
+  "si": "16",
+  "name": "Riverview Dr",
+  "extents": "Coal Bank Rd to Chain of Rocks Dr",
+  "length": 4.89,
+  "county": "City of St. Louis",
+  "tags": [],
+  "bin": 8,
+  "observed": 0,
+  "expected": 1.0,
+  "excess": -1.0
+ },
+ {
+  "rank": "85",
+  "score": 1.08,
+  "fatal": "3",
+  "si": "11",
+  "name": "MO 141 Romaine Creek",
+  "extents": "Rd to St. Louis Co./ Jefferson Co. Line",
+  "length": 2.86,
+  "county": "Jefferson",
+  "tags": [],
+  "bin": 8,
+  "observed": 0,
+  "expected": 1.0,
+  "excess": -1.0
+ },
+ {
+  "rank": "31",
+  "score": 1.82,
+  "fatal": "1",
+  "si": "25",
+  "name": "IL 15 (Missouri Ave)",
+  "extents": "10th St/Katherine Dunham Pl to 0.5 Mile south of 29th St",
+  "length": 2.91,
+  "county": "St. Clair",
+  "tags": [
+   "Underserved",
+   "Speeding"
+  ],
+  "bin": 3,
+  "observed": 2,
+  "expected": 3.1,
+  "excess": -1.1
+ },
+ {
+  "rank": "39",
+  "score": 1.5,
+  "fatal": "1",
+  "si": "10",
+  "name": "MO 367 (Riverview Blvd)",
+  "extents": "City/County Line to North Pointe Blvd",
+  "length": 1.53,
+  "county": "City of St. Louis",
+  "tags": [
+   "Underserved",
+   "Speeding"
+  ],
+  "bin": 3,
+  "observed": 2,
+  "expected": 3.1,
+  "excess": -1.1
+ },
+ {
+  "rank": "91",
+  "score": 1.04,
+  "fatal": "0",
+  "si": "12",
+  "name": "Jefferson Ave",
+  "extents": "Russell Blvd to Broadway St",
+  "length": 2.31,
+  "county": "City of St. Louis",
+  "tags": [],
+  "bin": 9,
+  "observed": 0,
+  "expected": 1.222222222222222,
+  "excess": -1.222222222222222
+ },
+ {
+  "rank": "94",
+  "score": 1.02,
+  "fatal": "0",
+  "si": "14",
+  "name": "IL 203 (Nameoki Rd)",
+  "extents": "Spring Ave to Kirkpatrick Homes",
+  "length": 2.74,
+  "county": "Madison",
+  "tags": [],
+  "bin": 9,
+  "observed": 0,
+  "expected": 1.222222222222222,
+  "excess": -1.222222222222222
+ },
+ {
+  "rank": "95",
+  "score": 1.01,
+  "fatal": "0",
+  "si": "13",
+  "name": "St. Clair Ave I-255 Underpass to 31st St",
+  "extents": "",
+  "length": 2.59,
+  "county": "St. Clair",
+  "tags": [],
+  "bin": 9,
+  "observed": 0,
+  "expected": 1.222222222222222,
+  "excess": -1.222222222222222
+ },
+ {
+  "rank": "23",
+  "score": 2.09,
+  "fatal": "8",
+  "si": "9",
+  "name": "Hall St",
+  "extents": "Aurora Ave to Adelaide Ave",
+  "length": 2.01,
+  "county": "City of St. Louis",
+  "tags": [
+   "Underserved",
+   "Speeding"
+  ],
+  "bin": 2,
+  "observed": 2,
+  "expected": 3.2222222222222223,
+  "excess": -1.2222222222222223
+ },
+ {
+  "rank": "26",
+  "score": 1.99,
+  "fatal": "4",
+  "si": "13",
+  "name": "MO 30 (Gravois Rd)",
+  "extents": "Rosa Ave to City/ County Line",
+  "length": 1.83,
+  "county": "City of St. Louis",
+  "tags": [
+   "Fail to Yield",
+   "Distraction"
+  ],
+  "bin": 2,
+  "observed": 2,
+  "expected": 3.2222222222222223,
+  "excess": -1.2222222222222223
+ },
+ {
+  "rank": "28",
+  "score": 1.9,
+  "fatal": "3",
+  "si": "21",
+  "name": "Jennings Station Rd",
+  "extents": "Bellfontaine Rd to West Florissant Ave",
+  "length": 2.68,
+  "county": "St. Louis County",
+  "tags": [
+   "Underserved",
+   "Improper Lane Use"
+  ],
+  "bin": 2,
+  "observed": 2,
+  "expected": 3.2222222222222223,
+  "excess": -1.2222222222222223
+ },
+ {
+  "rank": "29",
+  "score": 1.86,
+  "fatal": "3",
+  "si": "8",
+  "name": "MO 366 (Chippewa St)",
+  "extents": "Childress Ave to City/ County Line",
+  "length": 1.35,
+  "county": "City of St. Louis",
+  "tags": [
+   "Pedestrian",
+   "Fail to Yield"
+  ],
+  "bin": 2,
+  "observed": 2,
+  "expected": 3.2222222222222223,
+  "excess": -1.2222222222222223
+ },
+ {
+  "rank": "76",
+  "score": 1.16,
+  "fatal": "2",
+  "si": "11",
+  "name": "Dr Martin Luther King Jr Dr",
+  "extents": "Marcus Ave to MLK Dr",
+  "length": 2.4,
+  "county": "City of St. Louis",
+  "tags": [],
+  "bin": 7,
+  "observed": 0,
+  "expected": 1.3333333333333333,
+  "excess": -1.3333333333333333
+ },
+ {
+  "rank": "45",
+  "score": 1.38,
+  "fatal": "3",
+  "si": "11",
+  "name": "Washington Ave",
+  "extents": "Leffingwell Ave to I-44",
+  "length": 2.25,
+  "county": "City of St. Louis",
+  "tags": [
+   "Speeding"
+  ],
+  "bin": 4,
+  "observed": 1,
+  "expected": 2.5555555555555554,
+  "excess": -1.5555555555555554
+ },
+ {
+  "rank": "19",
+  "score": 2.25,
+  "fatal": "5",
+  "si": "19",
+  "name": "Goodfellow Blvd",
+  "extents": "Sherry Ave to Terry Ave",
+  "length": 2.34,
+  "county": "City of St. Louis",
+  "tags": [
+   "Underserved",
+   "Speeding",
+   "Improper Lane Use"
+  ],
+  "bin": 1,
+  "observed": 3,
+  "expected": 4.6,
+  "excess": -1.5999999999999996
+ },
+ {
+  "rank": "8",
+  "score": 2.63,
+  "fatal": "5",
+  "si": "24",
+  "name": "IL 3 (Mississippi Ave)",
+  "extents": "8th St to Cahokia St",
+  "length": 2.31,
+  "county": "St. Clair",
+  "tags": [
+   "Underserved",
+   "Speeding"
+  ],
+  "bin": 0,
+  "observed": 2,
+  "expected": 4.9,
+  "excess": -2.9000000000000004
+ }
+]
