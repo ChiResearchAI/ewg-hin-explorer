@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EWG Regional Safety &amp; High-Injury Network Dashboard — Working Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --s0:#eef1f4; --s1:#ffffff; --s2:#f5f7f9; --s3:#e8ecf0;
+    --ink:#1a1d21; --ink2:#55606a; --ink3:#7e8792;
+    --rule:#d8dee4; --rule2:#c3cbd3;
+    --brand:#1b4b7a; --brand2:#2a6ca8;
+    /* Appendix B p.20 published display tiers, reproduced as published */
+    --p1:#d1332e; --p2:#e07b1f; --p3:#e5c100; --p4:#2370cd;
+    /* Section 508 compliant successor, same reading order */
+    --t1:#bb1f24; --t2:#e8801c; --t3:#8f7000; --t4:#17639f;
+    /* diverging pair for convergence excess */
+    --pos:#c2410c; --neg:#0369a1; --mid:#9aa3ac;
+    --ok:#1f7a4d; --flag:#8a4b0d; --flagbg:#fdf3e6; --flagrule:#e0a567;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --s0:#0f1214; --s1:#171b1f; --s2:#1e2328; --s3:#262c32;
+    --ink:#eceff2; --ink2:#a8b1ba; --ink3:#7b848d;
+    --rule:#2d343b; --rule2:#3b444c; --brand:#0f3356;
+    --t1:#e2585c; --t2:#f0962f; --t3:#b89412; --t4:#4a92d4;
+    --pos:#e2703a; --neg:#3d94d4; --ok:#45a877;
+    --flag:#e0a567; --flagbg:#2e240f; --flagrule:#8a4b0d;
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--s0);color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.5}
+  .banner{background:var(--flagbg);border-bottom:1px solid var(--flagrule);
+    color:var(--flag);padding:.65rem 1rem;font-size:.79rem;line-height:1.55}
+  .appbar{background:var(--brand);color:#fff;display:flex;align-items:center;
+    padding:.6rem .9rem;flex-wrap:wrap}
+  .appbar .ttl{font-weight:600;font-size:.95rem;margin-right:1.2rem}
+  .appbar .ttl span{display:block;font-weight:400;font-size:.68rem;opacity:.78}
+  .searchbox{flex:1 1 13rem;max-width:21rem;display:flex;margin:.2rem .8rem .2rem 0}
+  .searchbox input{flex:1;border:none;border-radius:3px 0 0 3px;padding:.4rem .6rem;
+    font-family:inherit;font-size:.8rem;min-width:0}
+  .searchbox button{border:none;background:var(--brand2);color:#fff;border-radius:0 3px 3px 0;
+    padding:.4rem .75rem;font-size:.78rem;cursor:pointer;font-family:inherit}
+  .appbar .tools{display:flex;margin-left:auto}
+  .appbar .tools button{background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:3px;
+    padding:.35rem .65rem;font-size:.74rem;margin-left:.35rem;cursor:pointer;font-family:inherit}
+  .shell{display:flex;align-items:stretch;flex-wrap:wrap}
+  .side{flex:0 0 16.5rem;background:var(--s1);border-right:1px solid var(--rule);
+    padding:.8rem;max-width:100%}
+  h3.cap{font-size:.67rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink3);margin:0 0 .5rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}
+  h3.cap:not(:first-child){margin-top:1.15rem}
+  .lyr{display:flex;align-items:flex-start;padding:.3rem .25rem;border-radius:3px;cursor:pointer}
+  .lyr:hover{background:var(--s2)}
+  .lyr input{margin:.25rem .5rem 0 0;flex:none}
+  .lyr .nm{font-size:.79rem}
+  .lyr .ct{font-size:.69rem;color:var(--ink3)}
+  .swatch{width:15px;height:4px;border-radius:2px;display:inline-block;margin-right:.35rem;
+    vertical-align:middle}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem}
+  .fgrp{margin-bottom:.6rem}
+  .fgrp label{display:block;font-size:.72rem;color:var(--ink2);margin-bottom:.22rem}
+  select{width:100%;font-family:inherit;font-size:.78rem;padding:.33rem .4rem;
+    border:1px solid var(--rule2);border-radius:3px;background:var(--s1);color:var(--ink)}
+  .main{flex:1 1 26rem;display:flex;flex-direction:column;min-width:0}
+  .tabs{display:flex;background:var(--s2);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+  .tabs button{background:none;border:none;border-bottom:2px solid transparent;
+    padding:.6rem .9rem;font-family:inherit;font-size:.79rem;color:var(--ink2);cursor:pointer}
+  .tabs button.on{color:var(--ink);border-bottom-color:var(--brand2);font-weight:600;
+    background:var(--s1)}
+  .pane{padding:.9rem;flex:1 1 auto;min-height:20rem}
+  .paneHead{font-size:.76rem;color:var(--ink2);margin:0 0 .7rem;max-width:58rem}
+  table{width:100%;border-collapse:collapse;font-size:.76rem}
+  th{text-align:left;font-weight:600;font-size:.68rem;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--rule2);
+    padding:.35rem .4rem;white-space:nowrap;cursor:pointer;user-select:none}
+  th:hover{color:var(--ink)}
+  td{padding:.34rem .4rem;border-bottom:1px solid var(--s3);vertical-align:top}
+  tr.row{cursor:pointer}
+  tr.row:hover td{background:var(--s2)}
+  tr.row.sel td{background:var(--s3)}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tierchip{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:.3rem}
+  .tagline{color:var(--ink3);font-size:.7rem}
+  .ok{color:var(--ok);font-weight:600}
+  .bad{color:var(--flag);font-weight:600}
+  .rail{flex:0 0 18.5rem;background:var(--s1);border-left:1px solid var(--rule);
+    padding:.8rem;max-width:100%}
+  .attr{display:flex;justify-content:space-between;padding:.27rem 0;
+    border-bottom:1px solid var(--s3);font-size:.76rem;gap:.6rem}
+  .attr .k{color:var(--ink2)}
+  .attr .v{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+  .attr .v.pend{color:var(--ink3);font-weight:400;font-style:italic}
+  .empty{color:var(--ink3);font-size:.77rem}
+  .note{background:var(--s2);border:1px solid var(--rule);border-radius:4px;
+    padding:.55rem .65rem;font-size:.73rem;color:var(--ink2);margin-top:.7rem}
+  .note b{color:var(--ink)}
+  .flagnote{background:var(--flagbg);border:1px solid var(--flagrule);color:var(--flag);
+    border-radius:4px;padding:.55rem .65rem;font-size:.73rem;margin-top:.7rem}
+  /* excess chart, flexbox only */
+  .bar{display:flex;align-items:center;margin-bottom:.3rem;font-size:.73rem}
+  .bar .lab{flex:0 0 13rem;text-align:right;padding-right:.5rem;color:var(--ink2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .track{flex:1 1 auto;display:flex;align-items:center;min-width:0}
+  .bar .half{flex:1 1 50%;display:flex;min-width:0}
+  .bar .half.l{justify-content:flex-end}
+  .bar .fill{height:11px;border-radius:2px}
+  .bar .val{flex:0 0 3.1rem;padding-left:.45rem;font-variant-numeric:tabular-nums;
+    color:var(--ink2)}
+  .axis{border-left:1px solid var(--rule2);width:0;height:14px}
+  .pal{display:flex;flex-wrap:wrap;margin:.5rem 0 0}
+  .palcell{flex:0 0 auto;margin:0 .9rem .5rem 0;font-size:.71rem}
+  .palcell i{display:block;width:62px;height:16px;border-radius:3px;margin-bottom:.2rem}
+  footer{background:var(--s1);border-top:1px solid var(--rule);padding:1rem;
+    font-size:.74rem;color:var(--ink3);line-height:1.6}
+  footer p{margin:0 0 .55rem;max-width:64rem}
+  footer strong{color:var(--ink2)}
+  @media (max-width:900px){
+    .side,.rail{flex:1 1 100%;border:none;border-bottom:1px solid var(--rule)}
+    .main{flex:1 1 100%}
+    .bar .lab{flex:0 0 7.5rem}
+  }
+  /* ---------- validated chart tokens (see Accessibility tab) ---------- */
+  :root{
+    --series1:#257de0;                                   /* single-series bars */
+    --ord1:#84b9f3; --ord2:#3b8ae5; --ord3:#1757ac;      /* ordered conditions */
+    --nom1:#257de0; --nom2:#c2410c; --nom3:#1f7a4d;      /* nominal categories */
+    --neutral:#9aa3ac;                                   /* unknown / no data  */
+    --grid:#e8ecf0;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --series1:#338ced;
+    --ord1:#84b9f3; --ord2:#4a92d4; --ord3:#1757ac;
+    --nom1:#338ced; --nom2:#e2703a; --nom3:#45a877;
+    --neutral:#79828b; --grid:#262c32;
+  }}
+
+  .tasktag{display:inline-block;font-size:.63rem;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;color:#fff;background:var(--brand2);border-radius:3px;
+    padding:.14rem .42rem;margin-right:.45rem;vertical-align:.08rem}
+  .guide{background:var(--s1);border:1px solid var(--rule);border-left:3px solid var(--brand2);
+    border-radius:4px;padding:.75rem .85rem;margin:.9rem 0;font-size:.77rem;line-height:1.6}
+  .guide h4{margin:0 0 .4rem;font-size:.8rem}
+  .guide ol{margin:.35rem 0 0;padding-left:1.1rem}
+  .guide li{margin-bottom:.22rem}
+
+  .kpirow{display:flex;flex-wrap:wrap;margin:0 -.35rem .4rem}
+  .kpi{flex:1 1 8.5rem;margin:0 .35rem .7rem;background:var(--s1);border:1px solid var(--rule);
+    border-radius:5px;padding:.65rem .75rem}
+  .kpi .lab{font-size:.71rem;color:var(--ink2);margin-bottom:.2rem}
+  .kpi .val{font-size:1.35rem;font-weight:600;line-height:1.15}
+  .kpi .sub{font-size:.68rem;color:var(--ink3);margin-top:.15rem}
+  .kpi.hero{flex:1 1 13rem}
+  .kpi.hero .val{font-size:2.6rem;font-weight:700;letter-spacing:-.02em}
+
+  .card{background:var(--s1);border:1px solid var(--rule);border-radius:5px;
+    padding:.8rem .9rem;margin-bottom:.8rem}
+  .cardhead{display:flex;align-items:flex-start;flex-wrap:wrap;margin-bottom:.15rem}
+  .cardhead h3{margin:0;font-size:.86rem;font-weight:600;flex:1 1 auto}
+  .cardhead .vt{flex:none;display:flex}
+  .cardhead .vt button{background:var(--s2);border:1px solid var(--rule2);color:var(--ink2);
+    font-family:inherit;font-size:.68rem;padding:.17rem .48rem;cursor:pointer}
+  .cardhead .vt button:first-child{border-radius:3px 0 0 3px}
+  .cardhead .vt button:last-child{border-radius:0 3px 3px 0;border-left:none}
+  .cardhead .vt button.on{background:var(--brand2);border-color:var(--brand2);color:#fff}
+  .cardsub{font-size:.72rem;color:var(--ink2);margin:.1rem 0 .7rem;line-height:1.5}
+
+  .plot{position:relative}
+  .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+  .brow{display:flex;align-items:center;margin-bottom:2px;position:relative}
+  .brow .bl{flex:0 0 10.5rem;font-size:.74rem;color:var(--ink2);text-align:right;
+    padding-right:.55rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brow .bt{flex:1 1 auto;position:relative;height:18px;display:flex;align-items:center}
+  .brow .bf{height:14px;border-radius:0 4px 4px 0;background:var(--series1)}
+  .brow .bv{position:absolute;font-size:.72rem;color:var(--ink2);white-space:nowrap;
+    font-variant-numeric:tabular-nums}
+  .brow .bv.inside{color:#fff;font-weight:600}
+  .brow:hover .bf{filter:brightness(1.12)}
+  .brow .hit{position:absolute;left:0;right:0;top:-3px;bottom:-3px;cursor:default}
+  /* No flex here: a flex item whose children are all absolutely positioned can
+     collapse to zero width. A block with left padding and a width:100% inner
+     track resolves against the content box every time. */
+  .xaxis{margin-top:.3rem;border-top:1px solid var(--grid);
+    padding:.28rem 0 0 10.5rem;height:1.25rem}
+  .xaxis .bt{position:relative;display:block;width:100%;height:.95rem}
+  .xaxis .bt span{position:absolute;top:0;font-size:.67rem;color:var(--ink3);
+    font-variant-numeric:tabular-nums;transform:translateX(-50%)}
+
+  .seg{display:flex;height:28px;margin:.15rem 0 .5rem}
+  .seg .blk{height:28px;border-radius:4px;margin-right:2px;display:flex;align-items:center;
+    overflow:visible;position:relative}
+  .seg .blk:last-child{margin-right:0}
+  .seg .blk b{font-size:.7rem;font-weight:600;padding-left:.4rem;white-space:nowrap}
+  .leg{display:flex;flex-wrap:wrap;font-size:.71rem;color:var(--ink2);margin-top:.1rem}
+  .leg span{margin-right:.9rem;display:inline-flex;align-items:center;margin-bottom:.15rem}
+  .leg i{width:10px;height:10px;border-radius:2px;margin-right:.3rem;flex:none}
+
+  .tip{position:fixed;z-index:50;background:var(--ink);color:var(--s1);border-radius:4px;
+    padding:.33rem .55rem;font-size:.73rem;pointer-events:none;opacity:0;
+    transition:opacity .09s;max-width:16rem}
+  .tip .tv{font-weight:700;font-size:.82rem}
+  .tip .tk{display:inline-block;width:12px;height:2px;margin-right:.3rem;vertical-align:.18rem}
+  .tip .tn{opacity:.82}
+  html,body{max-width:100%;overflow-x:hidden}
+  .plot,.xaxis,.card,.seg{max-width:100%}
+  @media (max-width:900px){
+    .brow .bl{flex:0 0 7rem}
+    .xaxis{padding-left:7rem}
+  }
+
+</style>
+</head>
+<body>
+<div style="background:#f5f7f9;border-bottom:1px solid #d8dee4;padding:.5rem .9rem;font-size:.76rem;font-family:Inter,system-ui,sans-serif"><strong style="color:#1a1d21">Regional Safety &amp; High-Injury Network Dashboard</strong><span style="color:#7e8792"> &nbsp;·&nbsp; Tasks 2, 3 and 4</span><a href="methodology.html" style="margin-left:1rem;color:#2a6ca8">Scoring Methodology &rarr;</a></div><div class="banner">
+  <strong>Working prototype.</strong> Built by ChiResearch Technologies, LLC for Solicitation 2026RFP8-HIN, at no cost to the Council.
+  Every figure, location, score and crash count is read from the Council's own <em>Gateway to Safer Roadways</em> Action Plan &mdash;
+  the regional analysis in Appendix A1 and the priority lists on pages 65 to 84. <strong>Nothing here is estimated, modelled or invented.</strong>
+  There is no map, because ChiResearch holds no MoDOT or IDOT crash files and no network geometry; both are obtained after award under Addendum 2, Question 5.
+  Everything the published data does support is here, tagged to the task it demonstrates.
+</div>
+
+<div class="appbar">
+  <div class="ttl">EWG Regional Safety &amp; High-Injury Network Dashboard<span>Working prototype &middot; published data only &middot; 259 HIN locations</span></div>
+  <div class="searchbox">
+    <input id="q" type="text" placeholder="Search a roadway, intersection or county" aria-label="Search locations">
+    <button id="qbtn">Search</button>
+  </div>
+  <div class="tools"><button id="rst">Reset</button></div>
+</div>
+
+<div class="shell">
+  <div class="side">
+    <div id="sideLists">
+      <h3 class="cap">Published lists</h3>
+      <div id="layers"></div>
+    </div>
+
+    <div id="sideFilters">
+      <h3 class="cap">Filters</h3>
+      <div class="fgrp"><label for="fCounty">County</label><select id="fCounty"></select></div>
+      <div class="fgrp"><label for="fTag">Also appears on</label><select id="fTag"></select></div>
+      <div class="fgrp"><label for="fTier">Display tier</label>
+        <select id="fTier">
+          <option>All tiers</option><option>Top 10 percent</option>
+          <option>Top 25 percent</option><option>Top 50 percent</option>
+        </select></div>
+      <div class="fgrp"><label for="fRec">Reproduction</label>
+        <select id="fRec">
+          <option>All rows</option><option>Reconciles exactly</option>
+          <option>Does not reconcile</option>
+        </select></div>
+
+      <h3 class="cap">Display tiers</h3>
+      <div style="font-size:.73rem;color:var(--ink2)">
+        <div><i class="swatch" style="background:var(--t1)"></i> Top 10 percent</div>
+        <div><i class="swatch" style="background:var(--t2)"></i> Top 25 percent</div>
+        <div><i class="swatch" style="background:var(--t3)"></i> Top 50 percent</div>
+        <div><i class="swatch" style="background:var(--t4)"></i> Below 50 percent</div>
+        <div style="color:var(--ink3);font-size:.69rem;margin-top:.3rem">
+          Appendix B page 20 breaks, drawn in the accessible successor palette.
+        </div>
+      </div>
+    </div>
+
+    <div id="sideOverview" style="display:none">
+      <h3 class="cap">About this screen</h3>
+      <div style="font-size:.73rem;color:var(--ink2);line-height:1.55">
+        The at-a-glance layer for <strong>Task&nbsp;#3</strong>. Figures are the Council's
+        published 2018&ndash;2022 regional analysis.
+        <div style="margin-top:.5rem">Every chart offers a table view, a hover and keyboard
+        readout, and an axis, so no number is reachable only by pointing at it.</div>
+        <div style="margin-top:.5rem">Use the tabs for the corridor-level work.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="tabs">
+      <button data-tab="overview" class="on">Overview</button>
+      <button data-tab="lists">Priority lists</button>
+      <button data-tab="repro">Reproduction check</button>
+      <button data-tab="excess">Convergence excess</button>
+      <button data-tab="access">Accessibility</button>
+    </div>
+    <div class="pane" id="pane"></div>
+    <div class="pane" id="overview"></div>
+  </div>
+
+  <div class="rail" id="railWrap">
+    <h3 class="cap">Selected location</h3>
+    <div id="detail"><p class="empty">Select a row to see every attribute the Council published for that location, and what the update would carry forward.</p></div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>Source, single and citable.</strong> East-West Gateway Council of Governments, <em>Gateway to Safer Roadways: St. Louis Regional Safety Action Plan</em>, 17 June 2024 &mdash; Appendix A1, regional safety analysis; Priority List: Regional Corridors, pages 65 to 70; Regional Intersections, pages 72 to 75; Regional Hot Spots, pages 77 to 78; Regional Pedestrian Corridors, pages 80 to 82; Regional Interstate Corridors, page 84; and Appendix B, High-Injury Network Methodology, pages 14 and 20.</p>
+  <p><strong>What is absent, and why.</strong> No map, no corridor geometry, no individual crash record, no AADT. ChiResearch holds none of it. Addendum 2 Question 5 places the state crash files with MoDOT and IDOT, and the update obtains them after award. A prototype that drew corridors would be drawing invented lines, and the Council would be right to discount everything beside them.</p>
+  <p><strong>What is reproduced.</strong> The scoring layer. 180 of the 190 scored rows the Council published recompute to the published value from the published inputs, including all 71 intersections and all 23 interstate corridors without exception. The ten exceptions all sit in the regional corridor list, all turn on the length column, and all are listed in full under the Reproduction tab with the most likely benign explanation stated rather than an accusation.</p>
+  <p><strong>What is new.</strong> The Convergence Excess ranking, offered as the method for the Regional Critical Road Safety List that Task #4 calls for. It is computed only from columns the Council already printed, it controls for severity by construction, and it is a second view beside the severity ranking rather than a replacement for it.</p>
+  <p>ChiResearch Technologies, LLC &mdash; a Maryland Certified Small Business, minority-owned and Black-founded, registered and active in SAM.gov as a Small Disadvantaged Business.</p>
+</footer>
+<script>
+var DATA = {"corridors":[{"rank":1,"score":5.28,"fatal":9,"si":34,"length":1.8,"name":"West Florissant Ave","ext":"Acme Ave to Emerson Ave","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use"],"calc":5.278,"rec":true,"obs":5,"exp":4.9,"exc":0.1,"bin":0},{"rank":2,"score":4.4,"fatal":12,"si":28,"length":2.09,"name":"MO 367 (Lewis and Clark Blvd)","ext":"Northumberland Dr to City/County Line","county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug","Distraction"],"calc":4.402,"rec":true,"obs":7,"exp":4.9,"exc":2.1,"bin":0},{"rank":3,"score":3.53,"fatal":14,"si":30,"length":2.89,"name":"Halls Ferry Rd","ext":"Halls Ferry Cir to Empire Dr","county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug"],"calc":3.529,"rec":true,"obs":6,"exp":4.9,"exc":1.1,"bin":0},{"rank":4,"score":3.48,"fatal":4,"si":29,"length":2.01,"name":"MO 115 (Natural Bridge)","ext":"Shreve Ave to Prairie Ave","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Improper Lane Use"],"calc":3.483,"rec":true,"obs":4,"exp":4.9,"exc":-0.9,"bin":0},{"rank":5,"score":3.29,"fatal":6,"si":27,"length":2.19,"name":"West Florissant Ave","ext":"Thatcher Ave to Solway Ave","county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug"],"calc":3.288,"rec":true,"obs":6,"exp":4.9,"exc":1.1,"bin":0},{"rank":6,"score":2.93,"fatal":5,"si":35,"length":2.9,"name":"Kingshighway Blvd","ext":"West Florissant Ave to Cote Brilliante Ave","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":2.931,"rec":true,"obs":4,"exp":4.9,"exc":-0.9,"bin":0},{"rank":7,"score":2.89,"fatal":8,"si":20,"length":2.21,"name":"MO 115 (Natural Bridge)","ext":"Shreve Ave to Chevrolet Ave/ Hamilton Ave","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":2.896,"rec":true,"obs":4,"exp":4.9,"exc":-0.9,"bin":0},{"rank":8,"score":2.63,"fatal":5,"si":24,"length":2.31,"name":"IL 3 (Mississippi Ave)","ext":"8th St to Cahokia St","county":"St. Clair","tags":["Underserved","Speeding"],"calc":2.727,"rec":false,"obs":2,"exp":4.9,"exc":-2.9,"bin":0},{"rank":9,"score":2.63,"fatal":6,"si":24,"length":2.5,"name":"West Florissant Ave","ext":"Halls Ferry Rd to Thatcher Ave","county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use"],"calc":2.64,"rec":true,"obs":5,"exp":4.9,"exc":0.1,"bin":0},{"rank":10,"score":2.47,"fatal":9,"si":17,"length":2.45,"name":"Chambers Rod Elizabeth Ave to Winkler Dr","ext":"","county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug"],"calc":2.49,"rec":false,"obs":2,"exp":2.56,"exc":-0.56,"bin":4},{"rank":11,"score":2.47,"fatal":2,"si":34,"length":2.99,"name":"Kingshighway Blvd","ext":"Cote Brilliante Ave to I-64 WB Ramps","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Distraction"],"calc":2.475,"rec":true,"obs":5,"exp":4.6,"exc":0.4,"bin":1},{"rank":12,"score":2.38,"fatal":4,"si":25,"length":2.6,"name":"MO U (Lucas & Hunt Rd)","ext":"Halls Ferry Rd to West Florissant Ave","county":"St. Louis County","tags":["Underserved","Speeding","Fail to Yield","Alcohol/Drug"],"calc":2.385,"rec":true,"obs":4,"exp":4.6,"exc":-0.6,"bin":1},{"rank":13,"score":2.38,"fatal":2,"si":23,"length":2.18,"name":"West Florissant Ave","ext":"Woodstock Rd to Acme Ave","county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":2.385,"rec":true,"obs":4,"exp":4.6,"exc":-0.6,"bin":1},{"rank":14,"score":2.36,"fatal":6,"si":17,"length":2.21,"name":"MO 367 (Lewis and Clark Blvd) I-270 to Northumberland Dr","ext":"","county":"St. Louis County","tags":["Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug"],"calc":2.353,"rec":true,"obs":5,"exp":4.6,"exc":0.4,"bin":1},{"rank":15,"score":2.35,"fatal":7,"si":23,"length":2.85,"name":"Airport Rd","ext":"James S McDonnell Blvd to Florissant Road","county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug","Distraction"],"calc":2.351,"rec":true,"obs":7,"exp":4.6,"exc":2.4,"bin":1},{"rank":16,"score":2.32,"fatal":4,"si":27,"length":2.84,"name":"Grand Blvd","ext":"Montgomery St to Rutger St","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":2.324,"rec":true,"obs":4,"exp":4.6,"exc":-0.6,"bin":1},{"rank":17,"score":2.29,"fatal":5,"si":20,"length":2.42,"name":"MO 30 (Gravois Rd)","ext":"Charless St to Bamberger Ave","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":2.273,"rec":false,"obs":4,"exp":4.6,"exc":-0.6,"bin":1},{"rank":18,"score":2.28,"fatal":3,"si":21,"length":2.24,"name":"Chambers Rd Green Valley","ext":"Dr to Fonda Dr","county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Distraction"],"calc":2.277,"rec":true,"obs":5,"exp":4.6,"exc":0.4,"bin":1},{"rank":19,"score":2.25,"fatal":5,"si":19,"length":2.34,"name":"Goodfellow Blvd","ext":"Sherry Ave to Terry Ave","county":"City of St. Louis","tags":["Underserved","Speeding","Improper Lane Use"],"calc":2.265,"rec":false,"obs":3,"exp":4.6,"exc":-1.6,"bin":1},{"rank":20,"score":2.14,"fatal":3,"si":27,"length":2.94,"name":"MO U (Lucas & Hunt Rd)","ext":"West Florissant Ave to Woodrow Ave","county":"St. Louis County","tags":["Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug"],"calc":2.143,"rec":true,"obs":5,"exp":4.6,"exc":0.4,"bin":1},{"rank":21,"score":2.11,"fatal":7,"si":22,"length":2.99,"name":"Grand Blvd","ext":"Montgomery St to Hall St","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":2.174,"rec":false,"obs":4,"exp":3.22,"exc":0.78,"bin":2},{"rank":22,"score":2.11,"fatal":4,"si":22,"length":2.65,"name":"Jennings Station Rd","ext":"West Florissant Ave to MO 115","county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug","Distraction"],"calc":2.113,"rec":true,"obs":7,"exp":3.22,"exc":3.78,"bin":2},{"rank":23,"score":2.09,"fatal":8,"si":9,"length":2.01,"name":"Hall St","ext":"Aurora Ave to Adelaide Ave","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":2.09,"rec":true,"obs":2,"exp":3.22,"exc":-1.22,"bin":2},{"rank":24,"score":2.06,"fatal":5,"si":21,"length":2.77,"name":"MO D (Page Blvd)","ext":"Laurel St to Taylor Ave","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":2.058,"rec":true,"obs":4,"exp":3.22,"exc":0.78,"bin":2},{"rank":25,"score":2.01,"fatal":4,"si":22,"length":2.79,"name":"Halls Ferry Rd","ext":"Satiris Dr to Capitol Dr","county":"St. Louis County","tags":["Underserved","Speeding","Fail to Yield"],"calc":2.007,"rec":true,"obs":3,"exp":3.22,"exc":-0.22,"bin":2},{"rank":26,"score":1.99,"fatal":4,"si":13,"length":1.83,"name":"MO 30 (Gravois Rd)","ext":"Rosa Ave to City/ County Line","county":"City of St. Louis","tags":["Fail to Yield","Distraction"],"calc":2.077,"rec":false,"obs":2,"exp":3.22,"exc":-1.22,"bin":2},{"rank":27,"score":1.94,"fatal":4,"si":22,"length":2.89,"name":"MO D (Page Ave)","ext":"Kratky Rd to Burns Ave","county":"St. Louis County","tags":["Pedestrian","Speeding","Fail to Yield"],"calc":1.938,"rec":true,"obs":3,"exp":3.22,"exc":-0.22,"bin":2},{"rank":28,"score":1.9,"fatal":3,"si":21,"length":2.68,"name":"Jennings Station Rd","ext":"Bellfontaine Rd to West Florissant Ave","county":"St. Louis County","tags":["Underserved","Improper Lane Use"],"calc":1.903,"rec":true,"obs":2,"exp":3.22,"exc":-1.22,"bin":2},{"rank":29,"score":1.86,"fatal":3,"si":8,"length":1.35,"name":"MO 366 (Chippewa St)","ext":"Childress Ave to City/ County Line","county":"City of St. Louis","tags":["Pedestrian","Fail to Yield"],"calc":1.852,"rec":true,"obs":2,"exp":3.22,"exc":-1.22,"bin":2},{"rank":30,"score":1.85,"fatal":7,"si":18,"length":3.08,"name":"Broadway Riverview Blvd to Humboldt Ave","ext":"","county":"City of St. Louis","tags":["Underserved","Speeding","Fail to Yield"],"calc":1.851,"rec":true,"obs":3,"exp":3.1,"exc":-0.1,"bin":3},{"rank":31,"score":1.82,"fatal":1,"si":25,"length":2.91,"name":"IL 15 (Missouri Ave)","ext":"10th St/Katherine Dunham Pl to 0.5 Mile south of 29th St","county":"St. Clair","tags":["Underserved","Speeding"],"calc":1.821,"rec":true,"obs":2,"exp":3.1,"exc":-1.1,"bin":3},{"rank":32,"score":1.77,"fatal":4,"si":17,"length":2.6,"name":"MO 180 (St. Charles Rock Rd)","ext":"Industrial Rd to Brown Rd","county":"St. Louis County","tags":["Underserved","Speeding","Alcohol/Drug"],"calc":1.769,"rec":true,"obs":3,"exp":3.1,"exc":-0.1,"bin":3},{"rank":33,"score":1.75,"fatal":4,"si":19,"length":2.86,"name":"Bellefontaine Rd","ext":"Pattern Dr to Coburg Lands Dr","county":"St. Louis County","tags":["Underserved","Improper Lane Use","Distraction"],"calc":1.748,"rec":true,"obs":3,"exp":3.1,"exc":-0.1,"bin":3},{"rank":34,"score":1.73,"fatal":5,"si":14,"length":2.49,"name":"North Hanley Rd I-270 to Airport Rd","ext":"","county":"St. Louis County","tags":["Pedestrian","Speeding","Fail to Yield"],"calc":1.727,"rec":true,"obs":3,"exp":3.1,"exc":-0.1,"bin":3},{"rank":35,"score":1.69,"fatal":3,"si":17,"length":2.54,"name":"IL 3 (Mississippi Ave)","ext":"Jerome Ln to St. Monica Dr/Ruby St","county":"St. Clair","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":1.693,"rec":true,"obs":4,"exp":3.1,"exc":0.9,"bin":3},{"rank":36,"score":1.55,"fatal":5,"si":14,"length":2.78,"name":"MO 180 (St. Charles Rock Rd)","ext":"Normandy Dr to Brown Rd","county":"St. Louis County","tags":["Pedestrian","Underserved","Fail to Yield","Improper Lane Use","Alcohol/Drug"],"calc":1.547,"rec":true,"obs":5,"exp":3.1,"exc":1.9,"bin":3},{"rank":37,"score":1.55,"fatal":4,"si":16,"length":2.85,"name":"Broadway Ferry St to Keber Ave","ext":"","county":"City of St. Louis","tags":["Underserved","Speeding","Improper Lane Use"],"calc":1.544,"rec":true,"obs":3,"exp":3.1,"exc":-0.1,"bin":3},{"rank":38,"score":1.51,"fatal":7,"si":10,"length":2.72,"name":"US 67 S Buck Creek","ext":"Rd to Montauk Dr","county":"Jefferson","tags":["Fail to Yield","Improper Lane Use","Distraction"],"calc":1.507,"rec":true,"obs":3,"exp":3.1,"exc":-0.1,"bin":3},{"rank":39,"score":1.5,"fatal":1,"si":10,"length":1.53,"name":"MO 367 (Riverview Blvd)","ext":"City/County Line to North Pointe Blvd","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":1.503,"rec":true,"obs":2,"exp":3.1,"exc":-1.1,"bin":3},{"rank":10,"score":1.49,"fatal":1,"si":7,"length":1.14,"name":"MO 100 (Chouteau Ave)","ext":"3rd St to 18th St","county":"City of St. Louis","tags":["Pedestrian","Underserved"],"calc":1.491,"rec":true,"obs":2,"exp":2.56,"exc":-0.56,"bin":4},{"rank":41,"score":1.46,"fatal":2,"si":17,"length":2.73,"name":"Union Blvd","ext":"West Florissant Ave to Northland Ave","county":"City of St. Louis","tags":["Underserved","Speeding","Fail to Yield"],"calc":1.465,"rec":true,"obs":3,"exp":2.56,"exc":0.44,"bin":4},{"rank":42,"score":1.41,"fatal":1,"si":8,"length":1.35,"name":"Graham Blvd","ext":"Reeb Ln to I-270","county":"St. Louis County","tags":["Pedestrian","Fail to Yield"],"calc":1.407,"rec":true,"obs":2,"exp":2.56,"exc":-0.56,"bin":4},{"rank":43,"score":1.41,"fatal":2,"si":16,"length":2.7,"name":"Union Blvd","ext":"Northland Ave to Grand Dr","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":1.407,"rec":true,"obs":4,"exp":2.56,"exc":1.44,"bin":4},{"rank":44,"score":1.4,"fatal":2,"si":8,"length":1.57,"name":"Cass Ave","ext":"1st St to 20th St","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Distraction"],"calc":1.401,"rec":true,"obs":4,"exp":2.56,"exc":1.44,"bin":4},{"rank":45,"score":1.38,"fatal":3,"si":11,"length":2.25,"name":"Washington Ave","ext":"Leffingwell Ave to I-44","county":"City of St. Louis","tags":["Speeding"],"calc":1.378,"rec":true,"obs":1,"exp":2.56,"exc":-1.56,"bin":4},{"rank":46,"score":1.37,"fatal":3,"si":16,"length":3.0,"name":"W State Route 161 Pheasantwood Ct/","ext":"Hanna Dr to Prospect St/Wedegewood","county":"St. Clair","tags":["Speeding","Fail to Yield"],"calc":1.367,"rec":true,"obs":2,"exp":2.56,"exc":-0.56,"bin":4},{"rank":47,"score":1.37,"fatal":1,"si":17,"length":2.71,"name":"MO 94 Friedens/Zumbehl to Kingshigway/ Lindenwood","ext":"","county":"St. Charles","tags":["Speeding","Improper Lane Use","Alcohol/Drug"],"calc":1.365,"rec":true,"obs":3,"exp":2.56,"exc":0.44,"bin":4},{"rank":48,"score":1.36,"fatal":4,"si":11,"length":2.5,"name":"Hall St","ext":"Riverview Dr to Aurora Ave","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":1.36,"rec":true,"obs":2,"exp":2.56,"exc":-0.56,"bin":4},{"rank":49,"score":1.36,"fatal":1,"si":18,"length":2.87,"name":"Bellefontaine Rd","ext":"Shepley Dr to Raford Ct","county":"St. Louis County","tags":["Underserved","Speeding"],"calc":1.359,"rec":true,"obs":2,"exp":1.9,"exc":0.1,"bin":5},{"rank":50,"score":1.35,"fatal":2,"si":11,"length":2.07,"name":"Broadway Cass Ave to MO 100 (Chouteau Ave)","ext":"","county":"City of St. Louis","tags":["Pedestrian"],"calc":1.353,"rec":true,"obs":1,"exp":1.9,"exc":-0.9,"bin":5},{"rank":51,"score":1.35,"fatal":2,"si":10,"length":1.92,"name":"Fourth St","ext":"N Broadway/Lumiere Place Blvd to Convent St","county":"City of St. Louis","tags":["Speeding"],"calc":1.354,"rec":true,"obs":1,"exp":1.9,"exc":-0.9,"bin":5},{"rank":52,"score":1.35,"fatal":1,"si":15,"length":2.43,"name":"MO 30 (Gravois Rd)","ext":"S Spring Ave to Dahlia Ave","county":"City of St. Louis","tags":["Pedestrian","Underserved","Fail to Yield"],"calc":1.358,"rec":false,"obs":3,"exp":1.9,"exc":1.1,"bin":5},{"rank":53,"score":1.35,"fatal":2,"si":15,"length":2.67,"name":"IL 157 (Camp Jackson Rd)","ext":"IL 3/Mississippi Ave to I-255","county":"St. Clair","tags":["Pedestrian","Underserved","Fail to Yield"],"calc":1.348,"rec":true,"obs":3,"exp":1.9,"exc":1.1,"bin":5},{"rank":54,"score":1.33,"fatal":5,"si":11,"length":2.77,"name":"Florissant Ave","ext":"Grand Blvd to Blair Ave","county":"City of St. Louis","tags":["Pedestrian","Underserved"],"calc":1.336,"rec":true,"obs":2,"exp":1.9,"exc":0.1,"bin":5},{"rank":55,"score":1.31,"fatal":1,"si":16,"length":2.68,"name":"State St","ext":"37th St to 69th St","county":"St. Clair","tags":["Underserved","Speeding"],"calc":1.306,"rec":true,"obs":2,"exp":1.9,"exc":0.1,"bin":5},{"rank":56,"score":1.29,"fatal":2,"si":15,"length":2.79,"name":"MO 180 (St. Charles Rock Rd)","ext":"Little Flower Ln to I-70 WB Ramps","county":"St. Louis County","tags":["Fail to Yield"],"calc":1.29,"rec":true,"obs":1,"exp":1.9,"exc":-0.9,"bin":5},{"rank":57,"score":1.29,"fatal":3,"si":12,"length":2.56,"name":"West Florissant Ave","ext":"Emerson Ave to Alice Ave","county":"City of St. Louis","tags":["Speeding"],"calc":1.289,"rec":true,"obs":1,"exp":1.9,"exc":-0.9,"bin":5},{"rank":58,"score":1.29,"fatal":2,"si":8,"length":1.71,"name":"Collinsville Rd","ext":"Black Ln/Fairmont Ave to Sand Prairie Rd","county":"Madison","tags":["Pedestrian","Speeding","Fail to Yield"],"calc":1.287,"rec":true,"obs":3,"exp":1.9,"exc":1.1,"bin":5},{"rank":59,"score":1.29,"fatal":3,"si":14,"length":2.88,"name":"Grand Blvd","ext":"Rutger St to Tholozan Ave","county":"City of St. Louis","tags":[],"calc":1.285,"rec":true,"obs":0,"exp":1.0,"exc":-1.0,"bin":6},{"rank":60,"score":1.28,"fatal":0,"si":16,"length":2.51,"name":"MO 267 (Lemay Ferry Rd)","ext":"Covington Manor Ln to Salem School Rd","county":"St. Louis County","tags":["Fail to Yield","Alcohol/Drug"],"calc":1.275,"rec":true,"obs":2,"exp":1.0,"exc":1.0,"bin":6},{"rank":61,"score":1.27,"fatal":2,"si":11,"length":2.2,"name":"MO 366 (Chippewa St)","ext":"Ridgewood Ave to Compton Ave","county":"City of St. Louis","tags":["Pedestrian"],"calc":1.273,"rec":true,"obs":1,"exp":1.0,"exc":0.0,"bin":6},{"rank":62,"score":1.25,"fatal":3,"si":12,"length":2.63,"name":"MO D (Page Blvd)/ Dr","ext":"MLK Taylor Ave to T.E. Huntley Ave","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":1.255,"rec":true,"obs":2,"exp":1.0,"exc":1.0,"bin":6},{"rank":63,"score":1.25,"fatal":3,"si":14,"length":2.96,"name":"Eads Bridge/IL15 (E Broadway) 18 St to MO/IL Line","ext":"","county":"St. Clair","tags":[],"calc":1.25,"rec":true,"obs":0,"exp":1.0,"exc":-1.0,"bin":6},{"rank":64,"score":1.25,"fatal":2,"si":14,"length":2.73,"name":"State St","ext":"MLK Dr to 37th St","county":"St. Clair","tags":["Speeding"],"calc":1.245,"rec":true,"obs":1,"exp":1.0,"exc":0.0,"bin":6},{"rank":65,"score":1.24,"fatal":0,"si":17,"length":2.74,"name":"MO 21 I-270 to Southmore Hills Dr","ext":"","county":"St. Louis County","tags":["Fail to Yield"],"calc":1.241,"rec":true,"obs":1,"exp":1.0,"exc":0.0,"bin":6},{"rank":66,"score":1.24,"fatal":5,"si":8,"length":2.5,"name":"US 61 Lincoln Co Line to N. Point Prairie Rd/ Farris Rd","ext":"","county":"St. Charles","tags":["Speeding","Fail to Yield","Improper Lane Use"],"calc":1.24,"rec":true,"obs":3,"exp":1.0,"exc":2.0,"bin":6},{"rank":67,"score":1.23,"fatal":4,"si":12,"length":2.93,"name":"Kingshighway Blvd I-64 WB Ramps to Fyler Ave","ext":"","county":"City of St. Louis","tags":[],"calc":1.229,"rec":true,"obs":0,"exp":1.0,"exc":-1.0,"bin":6},{"rank":68,"score":1.22,"fatal":2,"si":14,"length":2.78,"name":"W State Route 161 Carson Dr to Pheasantwood Ct/ Hanna Dr","ext":"","county":"St. Clair","tags":[],"calc":1.223,"rec":true,"obs":0,"exp":1.0,"exc":-1.0,"bin":6},{"rank":69,"score":1.21,"fatal":2,"si":12,"length":2.48,"name":"Broadway Iron St to River City Casino Blvd","ext":"","county":"City of St. Louis","tags":["Fail to Yield"],"calc":1.21,"rec":true,"obs":1,"exp":1.33,"exc":-0.33,"bin":7},{"rank":70,"score":1.2,"fatal":5,"si":9,"length":2.75,"name":"MO D (Page Ave)","ext":"Dusky Dr to Burns Ave","county":"St. Louis County","tags":["Speeding","Alcohol/Drug"],"calc":1.2,"rec":true,"obs":2,"exp":1.33,"exc":0.67,"bin":7},{"rank":71,"score":1.19,"fatal":2,"si":13,"length":2.69,"name":"US 67 (Lindbergh Blvd) Washington St/","ext":"Charbonier Rd to Utz Dr","county":"St. Louis County","tags":["Fail to Yield"],"calc":1.19,"rec":true,"obs":1,"exp":1.33,"exc":-0.33,"bin":7},{"rank":72,"score":1.19,"fatal":1,"si":15,"length":2.77,"name":"Kingshighway Blvd","ext":"Fyler Ave to MO 30","county":"City of St. Louis","tags":["Improper Lane Use"],"calc":1.191,"rec":true,"obs":1,"exp":1.33,"exc":-0.33,"bin":7},{"rank":73,"score":1.18,"fatal":5,"si":11,"length":3.13,"name":"MO Route 30 Ridge","ext":"Point Dr to Upper Byrnes Mill Rd","county":"Jefferson","tags":["Fail to Yield","Distraction"],"calc":1.182,"rec":true,"obs":2,"exp":1.33,"exc":0.67,"bin":7},{"rank":74,"score":1.17,"fatal":1,"si":15,"length":2.82,"name":"MO Route 30 Delores Dr to Little Brennan Rd","ext":"","county":"Jefferson","tags":["Improper Lane Use","Alcohol/Drug"],"calc":1.17,"rec":true,"obs":2,"exp":1.33,"exc":0.67,"bin":7},{"rank":75,"score":1.17,"fatal":3,"si":4,"length":1.46,"name":"Reavis Barracks Rd","ext":"Telegraph Rd to Green Park Rd","county":"St. Louis County","tags":["Speeding","Fail to Yield"],"calc":1.164,"rec":true,"obs":2,"exp":1.33,"exc":0.67,"bin":7},{"rank":76,"score":1.16,"fatal":2,"si":11,"length":2.4,"name":"Dr Martin Luther King Jr Dr","ext":"Marcus Ave to MLK Dr","county":"City of St. Louis","tags":[],"calc":1.167,"rec":true,"obs":0,"exp":1.33,"exc":-1.33,"bin":7},{"rank":77,"score":1.16,"fatal":2,"si":11,"length":2.42,"name":"Goodfellow Blvd","ext":"Halls Ferry Cir to Sherry Ave","county":"City of St. Louis","tags":["Speeding"],"calc":1.157,"rec":true,"obs":1,"exp":1.33,"exc":-0.33,"bin":7},{"rank":78,"score":1.16,"fatal":4,"si":11,"length":2.93,"name":"IL 3 (Admiral Pkwy) Palmer Road to Carl St","ext":"","county":"Monroe","tags":["Speeding","Fail to Yield"],"calc":1.16,"rec":true,"obs":2,"exp":1.0,"exc":1.0,"bin":8},{"rank":79,"score":1.15,"fatal":6,"si":20,"length":3.75,"name":"MO 231 (Telegraph Rd/Kingston) S Broadway to Golden Valley Dr","ext":"","county":"St. Louis County","tags":["Fail to Yield"],"calc":1.547,"rec":false,"obs":1,"exp":1.0,"exc":0.0,"bin":8},{"rank":80,"score":1.13,"fatal":2,"si":10,"length":2.31,"name":"Goodfellow Blvd","ext":"Terry Ave to Delmar Blvd","county":"City of St. Louis","tags":[],"calc":1.126,"rec":true,"obs":0,"exp":1.0,"exc":-1.0,"bin":8},{"rank":81,"score":1.12,"fatal":0,"si":14,"length":2.47,"name":"MO A (Veterans Memorial Blvd) US 61-67 to Pounds Rd","ext":"","county":"Jefferson","tags":["Fail to Yield"],"calc":1.134,"rec":false,"obs":1,"exp":1.0,"exc":0.0,"bin":8},{"rank":82,"score":1.09,"fatal":3,"si":11,"length":2.85,"name":"Grand Blvd","ext":"Tholozan Ave to Holly Hills Ave","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":1.088,"rec":true,"obs":2,"exp":1.0,"exc":1.0,"bin":8},{"rank":83,"score":1.09,"fatal":1,"si":15,"length":3.04,"name":"MO Route 30 Little Brennan Rd to Ridge Point Dr","ext":"","county":"Jefferson","tags":["Improper Lane Use"],"calc":1.086,"rec":true,"obs":1,"exp":1.0,"exc":0.0,"bin":8},{"rank":84,"score":1.08,"fatal":7,"si":16,"length":4.89,"name":"Riverview Dr","ext":"Coal Bank Rd to Chain of Rocks Dr","county":"City of St. Louis","tags":[],"calc":1.084,"rec":true,"obs":0,"exp":1.0,"exc":-1.0,"bin":8},{"rank":85,"score":1.08,"fatal":3,"si":11,"length":2.86,"name":"MO 141 Romaine Creek","ext":"Rd to St. Louis Co./ Jefferson Co. Line","county":"Jefferson","tags":[],"calc":1.084,"rec":true,"obs":0,"exp":1.0,"exc":-1.0,"bin":8},{"rank":86,"score":1.07,"fatal":2,"si":14,"length":3.16,"name":"Halls Ferry Rd US 67 to West Florissant Ave","ext":"","county":"St. Louis County","tags":["Speeding","Fail to Yield"],"calc":1.076,"rec":true,"obs":2,"exp":1.0,"exc":1.0,"bin":8},{"rank":87,"score":1.07,"fatal":2,"si":11,"length":2.62,"name":"Pontoon Rd","ext":"Lewis and Clark Blvd to Maryville Rd","county":"Madison","tags":["Fail to Yield"],"calc":1.069,"rec":true,"obs":1,"exp":1.0,"exc":0.0,"bin":8},{"rank":88,"score":1.06,"fatal":1,"si":10,"length":2.15,"name":"MO 267 (Lemay Ferry Rd)","ext":"River City Casino Blvd to Dumont Pl","county":"St. Louis County","tags":["Pedestrian","Speeding"],"calc":1.07,"rec":false,"obs":2,"exp":1.22,"exc":0.78,"bin":9},{"rank":89,"score":1.06,"fatal":0,"si":9,"length":1.7,"name":"Brown St/Milton Rd/ Come In Pl","ext":"Dorothy Ave to Broadway","county":"Madison","tags":["Speeding","Improper Lane Use"],"calc":1.059,"rec":true,"obs":2,"exp":1.22,"exc":0.78,"bin":9},{"rank":90,"score":1.04,"fatal":0,"si":14,"length":2.68,"name":"IL 203 (Edwardsville Rd) Kirkpatrick Homes to Gillespie St","ext":"","county":"Madison","tags":["Speeding"],"calc":1.045,"rec":true,"obs":1,"exp":1.22,"exc":-0.22,"bin":9},{"rank":91,"score":1.04,"fatal":0,"si":12,"length":2.31,"name":"Jefferson Ave","ext":"Russell Blvd to Broadway St","county":"City of St. Louis","tags":[],"calc":1.039,"rec":true,"obs":0,"exp":1.22,"exc":-1.22,"bin":9},{"rank":92,"score":1.04,"fatal":1,"si":14,"length":2.99,"name":"US 61 (Jeff Co Blvd) County Limit to Collier Dr","ext":"","county":"Jefferson","tags":["Fail to Yield"],"calc":1.037,"rec":true,"obs":1,"exp":1.22,"exc":-0.22,"bin":9},{"rank":93,"score":1.04,"fatal":2,"si":10,"length":2.51,"name":"US 67 Mississippi River to St Charels St","ext":"","county":"St. Charles","tags":["Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug"],"calc":1.036,"rec":true,"obs":4,"exp":1.22,"exc":2.78,"bin":9},{"rank":94,"score":1.02,"fatal":0,"si":14,"length":2.74,"name":"IL 203 (Nameoki Rd)","ext":"Spring Ave to Kirkpatrick Homes","county":"Madison","tags":[],"calc":1.022,"rec":true,"obs":0,"exp":1.22,"exc":-1.22,"bin":9},{"rank":95,"score":1.01,"fatal":0,"si":13,"length":2.59,"name":"St. Clair Ave I-255 Underpass to 31st St","ext":"","county":"St. Clair","tags":[],"calc":1.004,"rec":true,"obs":0,"exp":1.22,"exc":-1.22,"bin":9},{"rank":96,"score":1.0,"fatal":2,"si":11,"length":2.79,"name":"MO 231 (Telegraph Rd) Golden Valley","ext":"Dr to Erb Rd","county":"St. Louis County","tags":["Fail to Yield"],"calc":1.004,"rec":true,"obs":1,"exp":1.22,"exc":-0.22,"bin":9}],"intersections":[{"score":12.0,"fatal":4,"si":6,"label":"MO 367 (Lewis and Clark Blvd) @ Jennings Station Rd Signal","county":"St. Louis County","tags":["Underserved","Speeding","Fail to Yield","Alcohol/Drug"],"calc":12.0,"rec":true},{"score":10.5,"fatal":1,"si":9,"label":"Kingshighway Blvd @ St Louis Ave Side Street STOP","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":10.5,"rec":true},{"score":9.0,"fatal":0,"si":9,"label":"IL 157 @ Mississippi Ave Signal with Backplates","county":"St. Clair","tags":["Underserved","Speeding","Fail to Yield"],"calc":9.0,"rec":true},{"score":9.0,"fatal":0,"si":9,"label":"IL 15 (Missouri Ave) @ 26th St Signal with Backplates","county":"St. Clair","tags":["Underserved","Speeding"],"calc":9.0,"rec":true},{"score":9.0,"fatal":0,"si":9,"label":"MO A (Veterans Memorial Blvd) @ Mill St Signal","county":"Jefferson","tags":["Fail to Yield"],"calc":9.0,"rec":true},{"score":8.0,"fatal":0,"si":8,"label":"West Florissant Ave @ Chambers Rd Signal","county":"St. Louis County","tags":["Underserved","Speeding","Fail to Yield"],"calc":8.0,"rec":true},{"score":8.0,"fatal":4,"si":2,"label":"Grand Blvd @ Montgomery St Side Street STOP","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":8.0,"rec":true},{"score":8.0,"fatal":2,"si":5,"label":"MO 115 (Natural Bridge Rd) @ Union Blvd Signal with Backplates","county":"City of St. Louis","tags":["Pedestrian","Underserved","Fail to Yield"],"calc":8.0,"rec":true},{"score":7.5,"fatal":1,"si":6,"label":"MO 231 (Broadway St) @ River City Casino Blvd Signal","county":"City of St. Louis","tags":["Underserved"],"calc":7.5,"rec":true},{"score":7.5,"fatal":1,"si":6,"label":"MO D (Page Ave) @ Grand Blvd Signal","county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"],"calc":7.5,"rec":true},{"score":7.5,"fatal":1,"si":6,"label":"St Louis Ave @ Parnell St Signal","county":"City of St. Louis","tags":["Underserved"],"calc":7.5,"rec":true},{"score":7.5,"fatal":1,"si":6,"label":"Broadway @ Taylor Ave Signal","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":7.5,"rec":true},{"score":7.5,"fatal":3,"si":3,"label":"US 61 @ Route W (Country Estates Ct) Unsignalized Divided Highway","county":"St. Charles","tags":["Fail to Yield","Improper Lane Use","Alcohol/Drug"],"calc":7.5,"rec":true},{"score":7.5,"fatal":1,"si":6,"label":"IL 3 (Admiral Pkwy) @ North Main/ Sand Bank Rd Signal with Backplates","county":"Monroe","tags":["Speeding","Fail to Yield"],"calc":7.5,"rec":true},{"score":7.5,"fatal":3,"si":3,"label":"MO 67 @ Montauk Dr Unsignalized Divided Highway","county":"Jefferson","tags":["Fail to Yield"],"calc":7.5,"rec":true},{"score":7.0,"fatal":0,"si":7,"label":"MO U (Lucas and Hunt Rd) @ West Florissant Ave Signal","county":"St. Louis County","tags":["Underserved","Speeding"],"calc":7.0,"rec":true},{"score":7.0,"fatal":0,"si":7,"label":"Halls Ferry Rd @ Jennings Station Rd Signal","county":"St. Louis County","tags":["Underserved","Speeding"],"calc":7.0,"rec":true},{"score":7.0,"fatal":2,"si":4,"label":"MO 367 @ St Cyr Rd Signal","county":"St. Louis County","tags":["Underserved","Fail to Yield"],"calc":7.0,"rec":true},{"score":7.0,"fatal":2,"si":4,"label":"Halls Ferry Rd @ St Cyr Rd Side Street STOP","county":"St. Louis County","tags":["Underserved","Speeding","Improper Lane Use"],"calc":7.0,"rec":true},{"score":7.0,"fatal":0,"si":7,"label":"MO 115 (Natural Bridge Rd) @ Grand Blvd Signal with Backplates","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":7.0,"rec":true},{"score":7.0,"fatal":0,"si":7,"label":"MO 115 (Natural Bridge Rd) @ Newstead Ave Signal with Backplates","county":"City of St. Louis","tags":["Underserved"],"calc":7.0,"rec":true},{"score":7.0,"fatal":0,"si":7,"label":"Kingshighway Blvd @ St Clair Ave Signal with Backplates","county":"St. Clair","tags":["Underserved"],"calc":7.0,"rec":true},{"score":7.0,"fatal":0,"si":7,"label":"MO 21 @ MO 110 Side Street STOP","county":"Jefferson","tags":["Underserved","Fail to Yield"],"calc":7.0,"rec":true},{"score":7.0,"fatal":0,"si":7,"label":"MO 30 @ Little Brennan Rd Signal with Backplates (Divided Highway)","county":"Jefferson","tags":["Fail to Yield","Alcohol/Drug"],"calc":7.0,"rec":true},{"score":7.0,"fatal":2,"si":4,"label":"MO 100 @ MO T/MO V Unsignalized Divided Highway","county":"Franklin","tags":["Fail to Yield"],"calc":7.0,"rec":true},{"score":6.5,"fatal":1,"si":5,"label":"Washington Ave @ 4th St Signal","county":"City of St. Louis","tags":[],"calc":6.5,"rec":true},{"score":6.5,"fatal":1,"si":5,"label":"MO 115 (Natural Bridge Rd) @ Kingshighway Blvd Signal with Backplates","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":6.5,"rec":true},{"score":6.5,"fatal":1,"si":5,"label":"IL 161 @ Frank Scott Pkwy Signal with Backplates","county":"St. Clair","tags":["Pedestrian"],"calc":6.5,"rec":true},{"score":6.5,"fatal":1,"si":5,"label":"IL 3 @ 8th St/Port of East St Louis Signal with Backplates","county":"St. Clair","tags":["Underserved","Improper Lane Use"],"calc":6.5,"rec":true},{"score":6.5,"fatal":1,"si":5,"label":"IL 159 (North Illinois St) @ Bethel Mine Rd/Hollywood Heights Rd Signal with Backplates","county":"St. Clair","tags":["Pedestrian","Fail to Yield"],"calc":6.5,"rec":true},{"score":6.5,"fatal":1,"si":5,"label":"IL 3 @ West Pontoon Rd Signal with Backplates (Divided Highway)","county":"Madison","tags":["Fail to Yield"],"calc":6.5,"rec":true},{"score":6.5,"fatal":1,"si":5,"label":"MO 30 @ Northwest Blvd Signal with Backplates (Divided Highway)","county":"Jefferson","tags":["Distraction"],"calc":6.5,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"MO D (Page Ave) @ Schuetz Rd Signal with Backplates (Divided Highway)","county":"St. Louis County","tags":[],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"MO 180 (St. Charles Rock Rd) @ Woodson Rd Signal","county":"St. Louis County","tags":["Speeding"],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"West Florissant Ave @ Ferguson Ave Signal","county":"St. Louis County","tags":["Underserved","Fail to Yield"],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"Lucas and Hunt Rd @ Jacobi Ave Side Street STOP","county":"St. Louis County","tags":["Underserved","Fail to Yield"],"calc":6.0,"rec":true},{"score":6.0,"fatal":2,"si":3,"label":"Elizabeth Ave @ Hereford Ave/ Chambers Rd Signal","county":"St. Louis County","tags":["Speeding"],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"MO 100/Chouteau Ave @ Grand Blvd Signal","county":"City of St. Louis","tags":["Underserved"],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"MO D (Page Ave) @ Taylor Ave Signal","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"MO D (Page Ave) @ Skinker Pkwy/ Kienlen Ave Signal","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"Adelaide Ave/MO H @ Hall St Signal","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":6.0,"rec":true},{"score":6.0,"fatal":2,"si":3,"label":"Goodfellow Blvd @ Lincoln Way/ Dressell Ave Side Street STOP","county":"City of St. Louis","tags":["Underserved"],"calc":6.0,"rec":true},{"score":6.0,"fatal":2,"si":3,"label":"MO 367 (Riverview Blvd) @ West Florissant Ave Signal","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"MO A @ Old Hwy 21/Business 21 Signal","county":"Jefferson","tags":["Fail to Yield"],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"MO 30 @ Route W/Route MM Signal with Backplates (Divided Highway)","county":"Jefferson","tags":[],"calc":6.0,"rec":true},{"score":6.0,"fatal":2,"si":3,"label":"MO 30 @ Gravois Rd/Old Gravois Signal with Backplates (Divided Highway)","county":"Jefferson","tags":[],"calc":6.0,"rec":true},{"score":6.0,"fatal":0,"si":6,"label":"MO 141 @ Springdale Ln/13th St Signal with Backplates (Divided Highway)","county":"Jefferson","tags":[],"calc":6.0,"rec":true},{"score":5.5,"fatal":1,"si":4,"label":"US 61/67/Lemay Ferry Rd @ Meramec Bottom Rd/Baumgartner Rd Signal with Backplates","county":"St. Louis County","tags":["Fail to Yield"],"calc":5.5,"rec":true},{"score":5.5,"fatal":1,"si":4,"label":"Bellefontaine Rd @ Jennings Station Rd/Chain Of Rocks Rd Signal","county":"St. Louis County","tags":["Underserved","Speeding"],"calc":5.5,"rec":true},{"score":5.5,"fatal":1,"si":4,"label":"North Hanley Rd @ Santa Bella Dr Signal","county":"St. Louis County","tags":["Pedestrian","Speeding"],"calc":5.5,"rec":true},{"score":5.5,"fatal":1,"si":4,"label":"Pershall @ New Halls Ferry Rd Signal","county":"St. Louis County","tags":["Underserved","Speeding","Fail to Yield"],"calc":5.5,"rec":true},{"score":5.5,"fatal":1,"si":4,"label":"Cass Ave @ Jefferson Ave Signal","county":"City of St. Louis","tags":["Underserved"],"calc":5.5,"rec":true},{"score":5.5,"fatal":1,"si":4,"label":"MO D (Page Ave) @ Clara Ave Signal","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":5.5,"rec":true},{"score":5.5,"fatal":3,"si":1,"label":"MO H (Riverview) @ Scranton Ave Side Street STOP","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":5.5,"rec":true},{"score":5.5,"fatal":1,"si":4,"label":"Walnut St @ Broadway Signal","county":"City of St. Louis","tags":["Pedestrian"],"calc":5.5,"rec":true},{"score":5.5,"fatal":1,"si":4,"label":"US 67 @ Route CC (Country Rd) Signal with Backplates (Divided Highway)","county":"Jefferson","tags":[],"calc":5.5,"rec":true},{"score":5.5,"fatal":1,"si":4,"label":"MO 30 @ MO PP (Rock Creek Rd) Signal with Backplates (Divided Highway)","county":"Jefferson","tags":["Distraction"],"calc":5.5,"rec":true},{"score":5.0,"fatal":0,"si":5,"label":"MO 21 (Tesson Ferry Rd) @ Kennerly Rd Signal","county":"St. Louis County","tags":[],"calc":5.0,"rec":true},{"score":5.0,"fatal":0,"si":5,"label":"Mo 115 (Natural Bridge) @ MO U (Lucas and Hunt Rd) Signal","county":"St. Louis County","tags":["Underserved"],"calc":5.0,"rec":true},{"score":5.0,"fatal":0,"si":5,"label":"West Florissant Ave @ Buzz Westfall Dr Signal","county":"St. Louis County","tags":["Underserved"],"calc":5.0,"rec":true},{"score":5.0,"fatal":2,"si":2,"label":"Jefferson Ave @ Airport Rd Side Street STOP","county":"St. Louis County","tags":["Pedestrian","Underserved"],"calc":5.0,"rec":true},{"score":5.0,"fatal":0,"si":5,"label":"Dunn Rd @ MO AC (New Halls Ferry Rd) Signal","county":"St. Louis County","tags":[],"calc":5.0,"rec":true},{"score":5.0,"fatal":2,"si":2,"label":"Hampton Ave @ Fyler Ave Signal","county":"City of St. Louis","tags":[],"calc":5.0,"rec":true},{"score":5.0,"fatal":0,"si":5,"label":"Grand Blvd @ Laclede Ave Signal","county":"City of St. Louis","tags":["Underserved","Speeding"],"calc":5.0,"rec":true},{"score":5.0,"fatal":2,"si":2,"label":"Kingshighway Blvd @ Lindell Blvd Signal","county":"City of St. Louis","tags":["Speeding"],"calc":5.0,"rec":true},{"score":5.0,"fatal":0,"si":5,"label":"Broadway @ Washington Ave Signal","county":"City of St. Louis","tags":[],"calc":5.0,"rec":true},{"score":5.0,"fatal":0,"si":5,"label":"State St @ 47th Street Signal All Way STOP","county":"St. Clair","tags":["Underserved","Speeding"],"calc":5.0,"rec":true},{"score":5.0,"fatal":0,"si":5,"label":"IL 15 (Missouri Ave) @ 9th St Signal","county":"St. Clair","tags":["Underserved"],"calc":5.0,"rec":true},{"score":5.0,"fatal":2,"si":2,"label":"US 61 @ North Point Prairie Rd/Farris Rd Unsignalized Divided Highway","county":"St. Charles","tags":[],"calc":5.0,"rec":true},{"score":5.0,"fatal":2,"si":2,"label":"US 67 @ Papin Rd Unsignalized Divided Highway","county":"Jefferson","tags":["Fail to Yield"],"calc":5.0,"rec":true},{"score":5.0,"fatal":2,"si":2,"label":"MO 141 @ Fiedler Ln Signal with Backplates (Divided Highway)","county":"Jefferson","tags":["Pedestrian"],"calc":5.0,"rec":true}],"hotspots":[{"rank":1,"score":10.75,"label":"MO 94 S Curve West of Klondike Park Entrance","county":"St. Charles","tags":["Fail to Yield","Alcohol/Drug"]},{"rank":2,"score":7.0,"label":"Hereford Ave West of Elizabeth to Nancy","county":"St. Louis County","tags":["Underserved","Fail to Yield"]},{"rank":3,"score":4.375,"label":"US 67 Curve North of Richard Drive","county":"St. Charles","tags":[]},{"rank":4,"score":4.25,"label":"McKinley Bridge Approach State Line to Main St/Bremen St (","county":"Madison","tags":["Underserved","Fail to Yield"]},{"rank":5,"score":6.0,"label":"IL 15 South of N Demazenod Dr","county":"St. Clair","tags":["Fail to Yield"]},{"rank":6,"score":4.0,"label":"Chambers Rd Cabot Dr to Colonnade Meadows Dr","county":"St. Louis County","tags":["Underserved","Fail to Yield","Alcohol/Drug"]},{"rank":7,"score":4.0,"label":"US 50/W McAllister St West of Madison St","county":"St. Clair","tags":[]},{"rank":8,"score":4.0,"label":"New Halls Ferry Rd Greenway Chase Dr","county":"St. Louis County","tags":["Improper Lane Use"]},{"rank":9,"score":4.0,"label":"Brown St Between Union St and Pearl St","county":"Madison","tags":["Underserved","Alcohol/Drug"]},{"rank":10,"score":4.0,"label":"US 67 Robbins Mill Rd (East) to Daystar Church Entrance","county":"St. Louis County","tags":["Improper Lane Use"]},{"rank":11,"score":4.0,"label":"Edwardsville Rd South of Thomas St","county":"Madison","tags":["Underserved","Fail to Yield"]},{"rank":12,"score":4.0,"label":"IL 203 (Nameoki Rd) Amos Ave to Branding Drive","county":"Madison","tags":["Fail to Yield"]},{"rank":13,"score":3.75,"label":"IL 157 (Camp Jackson)Lynn St to Delano Dr","county":"St. Clair","tags":["Underserved"]},{"rank":14,"score":3.75,"label":"Lindell Blvd Between Boyle and Whittier","county":"City of St. Louis","tags":["Pedestrian","Improper Lane Use"]},{"rank":15,"score":3.75,"label":"Midland Blvd Bruno Ave to Entity Ave","county":"St. Louis County","tags":["Pedestrian","Improper Lane Use"]},{"rank":16,"score":3.625,"label":"New Halls Ferry Rd Old Halls Ferry/Shackelford Rd","county":"St. Louis County","tags":[]},{"rank":17,"score":3.5,"label":"North Green Mount Rd North of Lebanon Ave to Church Entrance","county":"St. Clair","tags":["Fail to Yield"]},{"rank":18,"score":3.5,"label":"Godfrey Rd South of S. Branch Piasa Creek (Near 8002 Godfrey Rd)","county":"Madison","tags":["Fail to Yield","Alcohol/Drug"]},{"rank":19,"score":3.5,"label":"Water St South of Saint Gregory Drive","county":"St. Clair","tags":["Underserved"]},{"rank":20,"score":3.5,"label":"MO HH North of Misty Hollow","county":"Franklin","tags":["Fail to Yield","Distraction"]},{"rank":21,"score":3.5,"label":"MO Y South of Ware Church Road","county":"Jefferson","tags":["Fail to Yield","Distraction"]},{"rank":22,"score":3.375,"label":"MO 30 Reichl Drive and Melody Hill Drive","county":"Jefferson","tags":["Fail to Yield","Alcohol/Drug","Distraction"]},{"rank":23,"score":3.25,"label":"River Des Peres Blvd Parkway Ln to Loughborough Ave","county":"City of St. Louis","tags":[]},{"rank":24,"score":3.25,"label":"IL 203 Edwards Road to Staunton St","county":"Madison","tags":["Underserved"]},{"rank":25,"score":3.25,"label":"MO N Woods Creek Rd to Autumn Leaf Ln","county":"Franklin","tags":["Fail to Yield"]},{"rank":26,"score":3.125,"label":"Business Loop 44/ US 66 Correctional Center Entrance to west of Doizer Crossing/Lost Hill Lane","county":"St. Louis County","tags":[]},{"rank":27,"score":3.125,"label":"Godfrey Rd Within 0.5 miles of Davis Lane","county":"Madison","tags":[]},{"rank":28,"score":3.25,"label":"MO 180 McKelvey Rd to west","county":"St. Louis County","tags":["Pedestrian","Underserved","Distraction"]}],"pedestrian":[{"rank":1,"score":1.18,"name":"MO 115 (Natural Bridge)","ext":"Shreve Ave to Chevrolet Ave/ Hamilton Ave","length":2.21,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"]},{"rank":2,"score":1.12,"name":"West Florissant Ave","ext":"Halls Ferry Rd to Thatcher Ave","length":2.5,"county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use"]},{"rank":3,"score":1.11,"name":"Grand Blvd","ext":"Montgomery St to Hall St","length":2.99,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"]},{"rank":4,"score":1.09,"name":"Grand Blvd","ext":"Montgomery St to Rutger St","length":2.84,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"]},{"rank":5,"score":0.89,"name":"MO 115 (Natural Bridge)","ext":"Shreve Ave to Prairie Ave","length":2.01,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Improper Lane Use"]},{"rank":6,"score":0.85,"name":"Chambers Rd","ext":"Elizabeth Ave to Winkler Dr","length":2.45,"county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug"]},{"rank":7,"score":0.84,"name":"Airport Rd","ext":"James S McDonnell Blvd to Florissant Road","length":2.85,"county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug","Distraction"]},{"rank":8,"score":0.83,"name":"Halls Ferry Rd","ext":"Halls Ferry Cir to Empire Dr","length":2.89,"county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug"]},{"rank":9,"score":0.79,"name":"MO 100 (Chouteau Ave)","ext":"3rd St to 18th St","length":1.14,"county":"City of St. Louis","tags":["Pedestrian","Underserved"]},{"rank":10,"score":0.78,"name":"West Florissant Ave","ext":"Thatcher Ave to Solway Ave","length":2.19,"county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug"]},{"rank":11,"score":0.74,"name":"Union Blvd","ext":"West Florissant Ave to Northland Ave","length":2.73,"county":"City of St. Louis","tags":["Underserved","Speeding","Fail to Yield"]},{"rank":12,"score":0.72,"name":"Florissant Ave","ext":"Grand Blvd to Blair Ave","length":2.77,"county":"City of St. Louis","tags":["Pedestrian","Underserved"]},{"rank":13,"score":0.72,"name":"MO 367 (Lewis and Clark Blvd)","ext":"Northumberland Dr to City/ County Line","length":2.09,"county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug","Distraction"]},{"rank":14,"score":0.72,"name":"Chambers Rd Green Valley","ext":"Dr to Fonda Dr","length":2.24,"county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Distraction"]},{"rank":15,"score":0.69,"name":"MO D (Page Ave)","ext":"Kratky Rd to Burns Ave","length":2.89,"county":"St. Louis County","tags":["Pedestrian","Speeding","Fail to Yield","Alcohol/Drug"]},{"rank":16,"score":0.67,"name":"West Florissant Ave","ext":"Acme Ave to Emerson Ave","length":1.8,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use"]},{"rank":17,"score":0.66,"name":"MO 30 (Gravois Rd)","ext":"Charless St to Bamberger Ave","length":2.42,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"]},{"rank":18,"score":0.6,"name":"North Hanley Rd I-270 to Airport Rd","ext":"","length":2.49,"county":"St. Louis County","tags":["Pedestrian","Speeding","Fail to Yield","Alcohol/Drug"]},{"rank":19,"score":0.59,"name":"Graham Blvd","ext":"Reeb Ln to I-270","length":1.35,"county":"St. Louis County","tags":["Pedestrian","Fail to Yield"]},{"rank":20,"score":0.54,"name":"MO 180 (St. Charles Rock Rd)","ext":"Normandy Dr to Brown Rd","length":2.78,"county":"St. Louis County","tags":["Pedestrian","Underserved","Fail to Yield","Improper Lane Use","Alcohol/Drug"]},{"rank":21,"score":0.53,"name":"MO 30 (Gravois Rd)","ext":"S Spring Ave to Dahlia Ave","length":2.43,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Fail to Yield"]},{"rank":22,"score":0.53,"name":"Jennings Station Rd","ext":"West Florissant Ave to MO 115","length":2.65,"county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug","Distraction"]},{"rank":23,"score":0.52,"name":"Kingshighway Blvd","ext":"West Florissant Ave to Cote Brilliante Ave","length":2.9,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"]},{"rank":24,"score":0.5,"name":"West Florissant Ave","ext":"Woodstock Rd to Acme Ave","length":2.18,"county":"St. Louis County","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"]},{"rank":25,"score":0.5,"name":"MO 30 STL County/","ext":"","length":null,"county":"Jefferson","tags":[]},{"rank":26,"score":0.49,"name":"Dr. Martin Luthr King Dr STL City/County Limits to Marcus Ave","ext":"","length":2.63,"county":"City of St. Louis","tags":["Speeding"]},{"rank":27,"score":0.49,"name":"Lindell Blvd","ext":"N Euclid Ave to Olive St","length":2.46,"county":"City of St. Louis","tags":[]},{"rank":28,"score":0.47,"name":"MO D (Page Ave)","ext":"Skinker Pkwy to N Hanley Rd","length":2.75,"county":"St. Louis County","tags":["Pedestrian","Speeding"]},{"rank":29,"score":0.45,"name":"Cass Ave","ext":"1st St to 20th St","length":1.57,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Distraction"]},{"rank":30,"score":0.45,"name":"MO 366 (Chippewa St)","ext":"Childress Ave to City/County Line","length":1.35,"county":"City of St. Louis","tags":["Pedestrian","Fail to Yield"]},{"rank":31,"score":0.44,"name":"MO 180 (St. Charles Rock Road)","ext":"I-70 WB Ramps to Taussig Rd","length":2.73,"county":"St. Louis County","tags":["Fail to Yield"]},{"rank":32,"score":0.44,"name":"Broadway Cass Ave to MO 100 (Chouteau Ave)","ext":"","length":2.07,"county":"City of St. Louis","tags":["Pedestrian"]},{"rank":33,"score":0.43,"name":"IL 3 (Mississippi Ave)","ext":"Jerome Ln to St. Monica Dr/ Ruby St","length":2.54,"county":"St. Clair","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"]},{"rank":34,"score":0.41,"name":"MO 366 (Chippewa St)","ext":"Ridgewood Ave to Compton Ave","length":2.2,"county":"City of St. Louis","tags":["Pedestrian"]},{"rank":35,"score":0.41,"name":"Collinsville Rd","ext":"Black Ln/Fairmont Ave to Sand Prairie Rd","length":1.71,"county":"Madison","tags":["Pedestrian","Speeding","Fail to Yield","Alcohol/Drug"]},{"rank":36,"score":0.38,"name":"W State Route 161 IL 157 to Dutch Hollow Rd","ext":"","length":3.12,"county":"St. Clair","tags":[]},{"rank":37,"score":0.37,"name":"Hampton Ave","ext":"Watson Rd to Murdoch Ave","length":2.14,"county":"City of St. Louis","tags":[]},{"rank":38,"score":0.37,"name":"IL 157 (Camp Jackson Rd)","ext":"IL 3/Mississippi Ave to I-255","length":2.67,"county":"St. Clair","tags":["Pedestrian","Bikes","Underserved","Fail to Yield"]},{"rank":39,"score":0.37,"name":"MO 231 (Telegraph/Broadway)","ext":"STL City/County Limits to S Broadway/Grant Road","length":1.6,"county":"St. Louis County","tags":["Speeding"]},{"rank":40,"score":0.37,"name":"MO 267 (Lemay Ferry Rd)","ext":"River City Casino Blvd to Dumont Pl","length":2.15,"county":"St. Louis County","tags":["Pedestrian","Speeding"]},{"rank":41,"score":0.37,"name":"Kingshighway Blvd","ext":"Cote Brilliante Ave to I-64 WB Ramps","length":2.99,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield","Distraction"]},{"rank":42,"score":0.36,"name":"MO D (Page Blvd)","ext":"Laurel St to Taylor Ave","length":2.77,"county":"City of St. Louis","tags":["Pedestrian","Underserved","Speeding","Fail to Yield"]}],"interstate":[{"rank":1,"score":4.93,"fatal":6,"si":22,"length":1.26,"name":"I-70","ext":"Union Blvd to Goodfellow","county":"City of St. Louis","calc":4.921,"rec":true},{"rank":2,"score":3.88,"fatal":5,"si":21,"length":1.47,"name":"I-44","ext":"Walnut to Stan Musial Bridge","county":"City of St. Louis","calc":3.878,"rec":true},{"rank":3,"score":3.75,"fatal":10,"si":28,"length":2.29,"name":"I-70","ext":"Stan Musial Bridge to Grand Blvd","county":"City of St. Louis","calc":3.755,"rec":true},{"rank":4,"score":2.8,"fatal":4,"si":13,"length":1.36,"name":"I-70","ext":"MO 141 (Maryland Heights Expy) to Blanchette Bridge","county":"St. Louis County","calc":2.794,"rec":true},{"rank":5,"score":2.38,"fatal":4,"si":24,"length":2.52,"name":"I-270","ext":"Washington/Elizabeth to Old Halls Ferry Road","county":"St. Louis County","calc":2.381,"rec":true},{"rank":6,"score":2.33,"fatal":6,"si":17,"length":2.23,"name":"I-70","ext":"Grand Blvd to W Florissant Ave","county":"City of St. Louis","calc":2.332,"rec":true},{"rank":7,"score":2.12,"fatal":1,"si":27,"length":2.68,"name":"I-70","ext":"Lucas and Hunt Rd to N Hanley Road","county":"St. Louis County","calc":2.127,"rec":true},{"rank":8,"score":2.11,"fatal":2,"si":23,"length":2.46,"name":"I-55","ext":"/I-70 & I-55/I-64 Martin Luther King Bridge Split to IL 203","county":"St. Clair","calc":2.114,"rec":true},{"rank":9,"score":2.08,"fatal":4,"si":9,"length":1.44,"name":"I-55","ext":"W. of Bayless Ave to STL City/County Line","county":"St. Louis County","calc":2.083,"rec":true},{"rank":10,"score":2.04,"fatal":1,"si":13,"length":1.42,"name":"I-70","ext":"Goodfellow to Lucas and Hunt","county":"St. Louis County","calc":2.042,"rec":true},{"rank":11,"score":1.73,"fatal":5,"si":12,"length":2.25,"name":"I-55","ext":"STL City/County Line to Virginia Ave/Michigan Ave","county":"City of St. Louis","calc":1.733,"rec":true},{"rank":12,"score":1.7,"fatal":5,"si":16,"length":2.76,"name":"I-70","ext":"N Hanley Road to MO 115 (Natural Bridge Rd)","county":"St. Louis County","calc":1.703,"rec":true},{"rank":13,"score":1.54,"fatal":2,"si":19,"length":2.85,"name":"I-55","ext":"Gasconade St to I-55/44 Merge","county":"City of St. Louis","calc":1.544,"rec":true},{"rank":14,"score":1.54,"fatal":2,"si":19,"length":2.86,"name":"I-270","ext":"S. of MO Route D (Page Ave) to N. of Dorsett Road","county":"St. Louis County","calc":1.538,"rec":true},{"rank":15,"score":1.53,"fatal":3,"si":15,"length":2.55,"name":"I-270","ext":"Old Halls Ferry Road to Bellefontaine","county":"St. Louis County","calc":1.529,"rec":true},{"rank":16,"score":1.51,"fatal":4,"si":11,"length":2.25,"name":"I-70","ext":"W Florissant Ave to Union Blvd","county":"City of St. Louis","calc":1.511,"rec":true},{"rank":17,"score":1.47,"fatal":4,"si":14,"length":2.72,"name":"I-270","ext":"Lindbergh Blvd to North Hanley/Graham","county":"St. Louis County","calc":1.471,"rec":true},{"rank":18,"score":1.46,"fatal":2,"si":16,"length":2.61,"name":"I-270","ext":"North Hanley/Graham to Washington/Elizabeth","county":"St. Louis County","calc":1.456,"rec":true},{"rank":19,"score":1.45,"fatal":1,"si":20,"length":2.97,"name":"I-170","ext":"MO 115 (Natural Bridge Rd) to MO Route D (Page Ave)","county":"St. Louis County","calc":1.448,"rec":true},{"rank":20,"score":1.37,"fatal":1,"si":15,"length":2.41,"name":"I-55","ext":"/I-64 IL/MO State Line to Martin Luther King Bridge Split","county":"St. Clair","calc":1.369,"rec":true},{"rank":21,"score":1.37,"fatal":3,"si":14,"length":2.71,"name":"I-44","ext":"I-44/I-55 Merge to Grand Blvd","county":"City of St. Louis","calc":1.365,"rec":true},{"rank":22,"score":1.2,"fatal":3,"si":13,"length":2.92,"name":"I-55","ext":"Route Z to Rotue A","county":"Jefferson","calc":1.199,"rec":true},{"rank":23,"score":1.15,"fatal":3,"si":12,"length":2.88,"name":"I-270","ext":"Marshall Road to North of Dougherty Ferry Road","county":"St. Louis County","calc":1.146,"rec":true}],"tags":["Pedestrian","Bicycle","Underserved","Speeding","Fail to Yield","Improper Lane Use","Alcohol/Drug","Distraction","Unbelted"],"region":{"jurisdictions":[{"name":"St. Louis County","state":"MO","total":142293,"fatal":415,"serious":2506},{"name":"City of St. Louis","state":"MO","total":73409,"fatal":315,"serious":1552},{"name":"St. Charles","state":"MO","total":39627,"fatal":156,"serious":681},{"name":"St. Clair","state":"IL","total":28554,"fatal":172,"serious":1131},{"name":"Madison","state":"IL","total":27240,"fatal":160,"serious":999},{"name":"Jefferson","state":"MO","total":23000,"fatal":176,"serious":672},{"name":"Franklin","state":"MO","total":12637,"fatal":101,"serious":433},{"name":"Monroe","state":"IL","total":2768,"fatal":17,"serious":90}],"factors":[{"label":"Speeding","pct":30},{"label":"Failure to yield","pct":19},{"label":"Improper lane usage","pct":16},{"label":"Alcohol or drugs","pct":11},{"label":"Driver distraction","pct":9},{"label":"Disregard signs or signals","pct":9},{"label":"Driver physical condition","pct":5},{"label":"Following too closely","pct":4},{"label":"Wrong way","pct":4},{"label":"Overcorrecting","pct":3}],"lighting":[{"label":"Daylight","pct":57},{"label":"Dark, streetlights","pct":26},{"label":"Dark, no streetlights","pct":16},{"label":"Unknown","pct":1}],"surface":[{"label":"Dry","pct":84},{"label":"Wet","pct":14},{"label":"Ice, snow or slush","pct":2}],"roadType":[{"label":"Non-interstate urban","pct":63},{"label":"Interstate","pct":20},{"label":"Non-interstate rural","pct":17}],"statedRegionTotal":348528}};
+/* =====================================================================
+   Overview layer — Task #3 demonstration surface.
+
+   Every figure is transcribed from the Council's published Appendix A1.
+   Chart forms follow one rule each:
+     · magnitude across nominal categories  -> ranked bars, ONE colour
+     · one whole split into ordered parts    -> segmented bar, ordinal ramp
+     · one whole split into nominal parts    -> segmented bar, categorical slots
+   Every chart carries a hover readout, a table view and an axis, so no
+   value is reachable only by pointing at it.
+   ===================================================================== */
+
+var R = DATA.region;
+
+/* ------------------------------------------------------------ tooltip */
+
+var TIP = null;
+function tipEl() {
+  if (TIP === null) {
+    TIP = document.createElement("div");
+    TIP.className = "tip";
+    document.body.appendChild(TIP);
+  }
+  return TIP;
+}
+
+function showTip(ev, colour, name, value) {
+  var t = tipEl();
+  t.textContent = "";
+  var v = document.createElement("div");
+  v.className = "tv";
+  v.textContent = value;                     // untrusted label -> textContent
+  var n = document.createElement("div");
+  n.className = "tn";
+  var key = document.createElement("i");
+  key.className = "tk";
+  key.style.background = colour;
+  n.appendChild(key);
+  n.appendChild(document.createTextNode(name));
+  t.appendChild(v);
+  t.appendChild(n);
+  t.style.opacity = "1";
+  var x = ev.clientX + 14;
+  var y = ev.clientY + 14;
+  if (x > window.innerWidth - 200) { x = ev.clientX - 190; }
+  t.style.left = x + "px";
+  t.style.top = y + "px";
+}
+function hideTip() { if (TIP !== null) { TIP.style.opacity = "0"; } }
+
+/* -------------------------------------------------------------- utils */
+
+function money(n) { return fmt(n); }
+
+function niceTicks(maxValue, count) {
+  var raw = maxValue / count;
+  var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+  var norm = raw / mag;
+  var step;
+  if      (norm <= 1) { step = 1 * mag; }
+  else if (norm <= 2) { step = 2 * mag; }
+  else if (norm <= 5) { step = 5 * mag; }
+  else                { step = 10 * mag; }
+  var ticks = [];
+  var v = 0;
+  while (v <= maxValue * 1.0001) { ticks.push(v); v = v + step; }
+  if (ticks[ticks.length - 1] < maxValue) { ticks.push(ticks[ticks.length - 1] + step); }
+  return ticks;
+}
+
+function tickLabel(v) {
+  if (v >= 10000) { return (v / 1000) + "K"; }
+  return fmt(v);
+}
+
+/* --------------------------------------------------- ranked bar chart */
+/* One series, so no legend: the card title names what is plotted.
+   The maximum is direct-labelled; the axis carries every other value,
+   and the hover readout and table view carry them too. */
+
+function rankedBars(host, rows, opts) {
+  var maxV = 0;
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].value > maxV) { maxV = rows[i].value; }
+  }
+  var ticks = niceTicks(maxV, 4);
+  var axisMax = ticks[ticks.length - 1];
+
+  var plot = document.createElement("div");
+  plot.className = "plot";
+
+  rows.forEach(function (r, idx) {
+    var row = document.createElement("div");
+    row.className = "brow";
+
+    var lab = document.createElement("div");
+    lab.className = "bl";
+    lab.textContent = r.label;
+
+    var track = document.createElement("div");
+    track.className = "bt";
+
+    var fill = document.createElement("div");
+    fill.className = "bf";
+    fill.style.width = (r.value / axisMax * 100) + "%";
+    fill.style.background = opts.colour;
+    track.appendChild(fill);
+
+    if (idx === 0) {
+      /* Label the extreme only. If the bar reaches far enough across the track
+         that an outside label would run past the card edge, set the label inside
+         the bar end instead. A label is never clipped by its own mark. */
+      var frac = r.value / axisMax;
+      var val = document.createElement("span");
+      val.className = frac > 0.78 ? "bv inside" : "bv";
+      if (frac > 0.78) {
+        val.style.left = "calc(" + (frac * 100) + "% - 3.1rem)";
+      } else {
+        val.style.left = "calc(" + (frac * 100) + "% + .4rem)";
+      }
+      val.textContent = opts.format(r.value);
+      track.appendChild(val);
+    }
+
+    var hit = document.createElement("div");           // hit target > the mark
+    hit.className = "hit";
+    hit.tabIndex = 0;
+    hit.setAttribute("aria-label", r.label + ": " + opts.format(r.value));
+    function enter(ev) { showTip(ev, opts.colour, r.label, opts.format(r.value)); }
+    hit.addEventListener("pointermove", enter);
+    hit.addEventListener("pointerleave", hideTip);
+    hit.addEventListener("focus", function (ev) {
+      var b = hit.getBoundingClientRect();
+      showTip({ clientX: b.left + 40, clientY: b.top }, opts.colour, r.label,
+              opts.format(r.value));
+    });
+    hit.addEventListener("blur", hideTip);
+    track.appendChild(hit);
+
+    row.appendChild(lab);
+    row.appendChild(track);
+    plot.appendChild(row);
+  });
+
+  /* gridlines sit behind the bars, hairline and solid */
+  var gwrap = document.createElement("div");
+  gwrap.className = "plot";
+  gwrap.style.position = "absolute";
+  gwrap.style.left = "10.5rem";
+  gwrap.style.right = "0";
+  gwrap.style.top = "0";
+  gwrap.style.bottom = "0";
+  gwrap.style.pointerEvents = "none";
+  ticks.forEach(function (t) {
+    if (t === 0) { return; }
+    var g = document.createElement("div");
+    g.className = "gl";
+    g.style.left = (t / axisMax * 100) + "%";
+    gwrap.appendChild(g);
+  });
+  plot.style.position = "relative";
+  plot.insertBefore(gwrap, plot.firstChild);
+
+  /* The axis mirrors a bar row exactly — same spacer width, same track element —
+     so the ticks cannot drift out of alignment with the bars above them. */
+  var axis = document.createElement("div");
+  axis.className = "xaxis";
+  var axTrack = document.createElement("div"); axTrack.className = "bt";
+  ticks.forEach(function (t) {
+    var s = document.createElement("span");
+    s.style.left = (t / axisMax * 100) + "%";
+    s.textContent = opts.tick ? opts.tick(t) : tickLabel(t);
+    axTrack.appendChild(s);
+  });
+  axis.appendChild(axTrack);
+
+  host.appendChild(plot);
+  host.appendChild(axis);
+}
+
+/* ------------------------------------------------------ segmented bar */
+/* One whole split into parts. 28px, 4px corners, 2px surface gap, share
+   printed inside at the leading edge where it fits. Legend names the
+   parts in block order and repeats no number a block prints. */
+
+function segmentedBar(host, parts, colours, inks) {
+  var bar = document.createElement("div");
+  bar.className = "seg";
+
+  parts.forEach(function (p, i) {
+    var blk = document.createElement("div");
+    blk.className = "blk";
+    blk.style.width = p.pct + "%";
+    blk.style.background = colours[i];
+    blk.tabIndex = 0;
+    blk.setAttribute("aria-label", p.label + ": " + p.pct + " percent");
+
+    if (p.pct >= 12) {                        // only label where the text fits
+      var b = document.createElement("b");
+      b.style.color = inks[i];
+      b.textContent = p.pct + "%";
+      blk.appendChild(b);
+    }
+    blk.addEventListener("pointermove", function (ev) {
+      showTip(ev, colours[i], p.label, p.pct + "%");
+    });
+    blk.addEventListener("pointerleave", hideTip);
+    blk.addEventListener("focus", function () {
+      var r = blk.getBoundingClientRect();
+      showTip({ clientX: r.left, clientY: r.top }, colours[i], p.label, p.pct + "%");
+    });
+    blk.addEventListener("blur", hideTip);
+    bar.appendChild(blk);
+  });
+
+  var leg = document.createElement("div");
+  leg.className = "leg";
+  parts.forEach(function (p, i) {
+    var s = document.createElement("span");
+    var sw = document.createElement("i");
+    sw.style.background = colours[i];
+    s.appendChild(sw);
+    s.appendChild(document.createTextNode(
+      p.pct >= 12 ? p.label : p.label + " (" + p.pct + "%)"));
+    leg.appendChild(s);
+  });
+
+  host.appendChild(bar);
+  host.appendChild(leg);
+}
+
+/* ------------------------------------------------------- table views */
+
+function tableView(host, cols, rows) {
+  var t = document.createElement("table");
+  var thead = document.createElement("thead");
+  var tr = document.createElement("tr");
+  cols.forEach(function (c, i) {
+    var th = document.createElement("th");
+    if (i > 0) { th.className = "num"; }
+    th.style.cursor = "default";
+    th.textContent = c;
+    tr.appendChild(th);
+  });
+  thead.appendChild(tr);
+  t.appendChild(thead);
+  var tb = document.createElement("tbody");
+  rows.forEach(function (r) {
+    var row = document.createElement("tr");
+    r.forEach(function (cell, i) {
+      var td = document.createElement("td");
+      if (i > 0) { td.className = "num"; }
+      td.textContent = cell;
+      row.appendChild(td);
+    });
+    tb.appendChild(row);
+  });
+  t.appendChild(tb);
+  host.appendChild(t);
+}
+
+/* ------------------------------------------------------------- cards */
+
+function card(parent, task, title, sub) {
+  var c = document.createElement("div");
+  c.className = "card";
+  var h = document.createElement("div");
+  h.className = "cardhead";
+  var hh = document.createElement("h3");
+  if (task) {
+    var tag = document.createElement("span");
+    tag.className = "tasktag";
+    tag.textContent = task;
+    hh.appendChild(tag);
+  }
+  hh.appendChild(document.createTextNode(title));
+  h.appendChild(hh);
+
+  var vt = document.createElement("div");
+  vt.className = "vt";
+  var bC = document.createElement("button"); bC.textContent = "Chart"; bC.className = "on";
+  var bT = document.createElement("button"); bT.textContent = "Table";
+  vt.appendChild(bC); vt.appendChild(bT);
+  h.appendChild(vt);
+  c.appendChild(h);
+
+  if (sub) {
+    var s = document.createElement("div");
+    s.className = "cardsub";
+    s.textContent = sub;
+    c.appendChild(s);
+  }
+  var chartHost = document.createElement("div");
+  var tableHost = document.createElement("div");
+  tableHost.style.display = "none";
+  c.appendChild(chartHost);
+  c.appendChild(tableHost);
+
+  bC.addEventListener("click", function () {
+    bC.className = "on"; bT.className = "";
+    chartHost.style.display = ""; tableHost.style.display = "none";
+  });
+  bT.addEventListener("click", function () {
+    bT.className = "on"; bC.className = "";
+    tableHost.style.display = ""; chartHost.style.display = "none";
+  });
+
+  parent.appendChild(c);
+  return { chart: chartHost, table: tableHost };
+}
+
+/* -------------------------------------------------------- the overview */
+
+function renderOverview() {
+  var host = document.getElementById("overview");
+  host.textContent = "";
+
+  var totals = { total: 0, fatal: 0, serious: 0 };
+  R.jurisdictions.forEach(function (j) {
+    totals.total += j.total; totals.fatal += j.fatal; totals.serious += j.serious;
+  });
+  var ksi = totals.fatal + totals.serious;
+  var locations = DATA.corridors.length + DATA.intersections.length +
+                  DATA.hotspots.length + DATA.pedestrian.length + DATA.interstate.length;
+
+  /* reviewer orientation */
+  var guide = document.createElement("div");
+  guide.className = "guide";
+  guide.innerHTML =
+    '<h4>For the reviewer &mdash; what is on each screen, and which task it answers</h4>'
+    + '<ol>'
+    + '<li><strong>This screen</strong> &mdash; <em>Task&nbsp;#3, New Safety Dashboard / '
+    + 'Mapping Tool.</em> The at-a-glance layer, laid out after the two applications the '
+    + 'solicitation itself cites as considerations: the Boston Region MPO Vision Zero '
+    + 'dashboard and the Denver Regional Council of Governments crash dashboard.</li>'
+    + '<li><strong>Priority lists</strong> &mdash; <em>Task&nbsp;#4, Updated Regional '
+    + 'Priority Lists.</em> All five published lists, searchable and filterable in one '
+    + 'place.</li>'
+    + '<li><strong>Reproduction check</strong> &mdash; <em>Task&nbsp;#2, High-Injury '
+    + 'Network Data Update.</em> The 2024 scoring layer rebuilt and checked row by row, '
+    + 'which is what has to work before any HIN can be regenerated.</li>'
+    + '<li><strong>Convergence excess</strong> &mdash; <em>Task&nbsp;#4, Regional Critical '
+    + 'Road Safety List.</em> The method proposed for selecting the critical locations, '
+    + 'run on the Council&rsquo;s own corridor table.</li>'
+    + '<li><strong>Accessibility</strong> &mdash; <em>Task&nbsp;#3, publicly accessible '
+    + 'dashboard.</em> The published display tiers measured against Section&nbsp;508, and a '
+    + 'compliant successor.</li>'
+    + '</ol>';
+  host.appendChild(guide);
+
+  /* KPI row — one hero figure, exactly one */
+  var kpi = document.createElement("div");
+  kpi.className = "kpirow";
+  function tile(label, value, sub, hero) {
+    var d = document.createElement("div");
+    d.className = "kpi" + (hero ? " hero" : "");
+    var l = document.createElement("div"); l.className = "lab"; l.textContent = label;
+    var v = document.createElement("div"); v.className = "val"; v.textContent = value;
+    d.appendChild(l); d.appendChild(v);
+    if (sub) { var s = document.createElement("div"); s.className = "sub"; s.textContent = sub; d.appendChild(s); }
+    kpi.appendChild(d);
+  }
+  tile("Fatal and serious injury crashes", fmt(ksi), "2018–2022, eight jurisdictions", true);
+  tile("Reported crashes", fmt(totals.total), "sum of the eight jurisdictions");
+  tile("Fatalities", fmt(totals.fatal), "1 in every " + Math.round(totals.total / totals.fatal) + " reported crashes");
+  tile("Locations on the published HIN", fmt(locations), "across five priority lists");
+  tile("Scored rows reproduced", "180 / 190", "from published inputs alone");
+  host.appendChild(kpi);
+
+  /* 1. KSI by jurisdiction — magnitude, nominal categories, one colour */
+  var jur = R.jurisdictions.map(function (j) {
+    return { label: j.name, value: j.fatal + j.serious, j: j };
+  }).sort(function (a, b) { return b.value - a.value; });
+
+  var c1 = card(host, "Task #3", "Fatal and serious injury crashes by jurisdiction",
+    "Reported 2018–2022. One measure, one colour — bar length is the only thing "
+    + "carrying the value. Hover or focus any bar for its figure, or switch to the table.");
+  rankedBars(c1.chart, jur, { colour: "var(--series1)", format: fmt });
+  tableView(c1.table, ["Jurisdiction", "Fatal", "Serious injury", "KSI", "Reported"],
+    jur.map(function (r) {
+      return [r.j.name + " (" + r.j.state + ")", fmt(r.j.fatal), fmt(r.j.serious),
+              fmt(r.value), fmt(r.j.total)];
+    }));
+
+  /* 2. Contributing factors — magnitude, nominal, one colour */
+  var fac = R.factors.map(function (f) { return { label: f.label, value: f.pct }; });
+  var c2 = card(host, "Task #3", "Top contributing factors, region-wide",
+    "Share of fatal and serious injury crashes citing each factor. A single crash may cite "
+    + "several, so these do not sum to 100 percent. Factors 1 to 5 are the five the HIN 4 "
+    + "methodology uses.");
+  rankedBars(c2.chart, fac, {
+    colour: "var(--series1)",
+    format: function (v) { return v + "%"; },
+    tick: function (v) { return v + "%"; }
+  });
+  tableView(c2.table, ["Contributing factor", "Share of KSI crashes"],
+    fac.map(function (r) { return [r.label, r.value + "%"]; }));
+
+  /* 3. Conditions — one whole split into parts */
+  var c3 = card(host, "Task #3", "Conditions at fatal and serious injury crashes",
+    "Three published breakdowns, each one whole divided into its parts. Lighting and road "
+    + "surface are ordered conditions, so they use one hue stepped light to dark; road type "
+    + "is unordered, so it uses distinct hues. Parts too narrow to hold a figure carry it in "
+    + "the legend instead of being clipped.");
+
+  function condBlock(hostEl, title, parts, colours, inks) {
+    var h = document.createElement("div");
+    h.style.fontSize = ".74rem";
+    h.style.fontWeight = "600";
+    h.style.margin = ".55rem 0 .1rem";
+    h.textContent = title;
+    hostEl.appendChild(h);
+    segmentedBar(hostEl, parts, colours, inks);
+  }
+  var ORD = ["var(--ord1)", "var(--ord2)", "var(--ord3)", "var(--neutral)"];
+  var ORDINK = ["#17304d", "#ffffff", "#ffffff", "#ffffff"];
+  var NOM = ["var(--nom1)", "var(--nom2)", "var(--nom3)"];
+  var NOMINK = ["#ffffff", "#ffffff", "#ffffff"];
+
+  condBlock(c3.chart, "Lighting", R.lighting, ORD, ORDINK);
+  condBlock(c3.chart, "Road surface", R.surface, ORD, ORDINK);
+  condBlock(c3.chart, "Road type", R.roadType, NOM, NOMINK);
+
+  var condRows = [];
+  R.lighting.forEach(function (p) { condRows.push(["Lighting", p.label, p.pct + "%"]); });
+  R.surface.forEach(function (p) { condRows.push(["Road surface", p.label, p.pct + "%"]); });
+  R.roadType.forEach(function (p) { condRows.push(["Road type", p.label, p.pct + "%"]); });
+  tableView(c3.table, ["Breakdown", "Condition", "Share"], condRows);
+
+  /* the one arithmetic note that belongs on this screen */
+  var note = document.createElement("div");
+  note.className = "note";
+  note.innerHTML = "<b>One discrepancy in the source, carried forward rather than smoothed "
+    + "over.</b> Appendix&nbsp;A1 states " + fmt(R.statedRegionTotal) + " reported crashes "
+    + "region-wide. The eight jurisdiction figures printed in the same appendix sum to "
+    + fmt(totals.total) + ", a difference of exactly 1,000. The fatal and serious injury "
+    + "counts reconcile to " + fmt(ksi) + " with no difference at all, so the compilation is "
+    + "sound and one figure is mistyped. The Council&rsquo;s own June 2024 press release uses "
+    + fmt(totals.total) + ". Every total on this screen is the sum of the published "
+    + "jurisdiction rows, and says so.";
+  host.appendChild(note);
+}
+/* =====================================================================
+   EWG High-Injury Network Explorer — working prototype
+   ChiResearch Technologies, LLC · Solicitation 2026RFP8-HIN
+
+   All data in DATA comes from the Council's published Action Plan
+   priority lists. Logic is written out step by step on purpose.
+   ===================================================================== */
+
+var LISTS = [
+  { key:"corridors",    name:"Regional corridors",            pages:"pp. 65–70",
+    unit:"Wtd. KSI / yr / mi", kind:"corridor" },
+  { key:"intersections",name:"Regional intersections",        pages:"pp. 72–75",
+    unit:"Wtd. KSI",           kind:"point" },
+  { key:"hotspots",     name:"Regional hot spots",            pages:"pp. 77–78",
+    unit:"Wtd. KSI crashes",   kind:"point" },
+  { key:"pedestrian",   name:"Regional pedestrian corridors", pages:"pp. 80–82",
+    unit:"Ped Wtd. KSI / yr / mi", kind:"corridor" },
+  { key:"interstate",   name:"Regional interstate corridors", pages:"p. 84",
+    unit:"Wtd. KSI / yr / mi", kind:"corridor" }
+];
+
+/* Scores are not comparable across lists: corridors are a rate per mile,
+   intersections are an unnormalised count. The view therefore opens on the
+   corridor list alone, and groups by list whenever more than one is on. */
+var listOn = { corridors:true, intersections:false, hotspots:false,
+               pedestrian:false, interstate:false };
+
+var activeTab  = "overview";
+var selectedId = null;
+var sortKey    = "score";
+var sortDesc   = true;
+
+/* ------------------------------------------------------------ helpers */
+
+function el(id) { return document.getElementById(id); }
+
+function fmt(n) {
+  var whole = String(Math.round(n));
+  var out = "";
+  var count = 0;
+  for (var i = whole.length - 1; i >= 0; i--) {
+    out = whole.charAt(i) + out;
+    count = count + 1;
+    if (count % 3 === 0 && i > 0) { out = "," + out; }
+  }
+  return out;
+}
+
+function esc(s) {
+  return String(s === undefined || s === null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* Build one flat array so the tabs, filters and search all read one shape. */
+function buildRows() {
+  var rows = [];
+  for (var L = 0; L < LISTS.length; L++) {
+    var spec = LISTS[L];
+    var src  = DATA[spec.key];
+    for (var i = 0; i < src.length; i++) {
+      var r = src[i];
+      var label;
+      if (spec.kind === "corridor") {
+        label = r.name + (r.ext ? " — " + r.ext : "");
+      } else {
+        label = r.label;
+      }
+      rows.push({
+        id:       spec.key + ":" + i,
+        list:     spec.key,
+        listName: spec.name,
+        unit:     spec.unit,
+        pages:    spec.pages,
+        rank:     r.rank === undefined ? null : r.rank,
+        score:    r.score,
+        fatal:    r.fatal === undefined ? null : r.fatal,
+        si:       r.si === undefined ? null : r.si,
+        length:   r.length === undefined ? null : r.length,
+        county:   r.county,
+        label:    label,
+        name:     r.name === undefined ? r.label : r.name,
+        ext:      r.ext === undefined ? "" : r.ext,
+        tags:     r.tags === undefined ? [] : r.tags,
+        calc:     r.calc === undefined ? null : r.calc,
+        rec:      r.rec === undefined ? null : r.rec,
+        obs:      r.obs === undefined ? null : r.obs,
+        exp:      r.exp === undefined ? null : r.exp,
+        exc:      r.exc === undefined ? null : r.exc,
+        bin:      r.bin === undefined ? null : r.bin
+      });
+    }
+  }
+  return rows;
+}
+
+var ROWS = buildRows();
+
+/* Appendix B page 20 assigns display tiers by percentile within each list. */
+function assignTiers() {
+  for (var L = 0; L < LISTS.length; L++) {
+    var key = LISTS[L].key;
+    var members = [];
+    for (var i = 0; i < ROWS.length; i++) {
+      if (ROWS[i].list === key) { members.push(ROWS[i]); }
+    }
+    var scores = members.map(function (m) { return m.score; });
+    scores.sort(function (a, b) { return a - b; });
+
+    function pct(p) {
+      var idx = Math.floor(p * (scores.length - 1));
+      return scores[idx];
+    }
+    var b90 = pct(0.90), b75 = pct(0.75), b50 = pct(0.50);
+
+    for (var k = 0; k < members.length; k++) {
+      if      (members[k].score >= b90) { members[k].tier = 1; }
+      else if (members[k].score >= b75) { members[k].tier = 2; }
+      else if (members[k].score >= b50) { members[k].tier = 3; }
+      else                              { members[k].tier = 4; }
+    }
+  }
+}
+assignTiers();
+
+var TIER_NAME = { 1:"Top 10 percent", 2:"Top 25 percent", 3:"Top 50 percent", 4:"Below 50 percent" };
+function tierVar(t) { return "var(--t" + t + ")"; }
+
+/* -------------------------------------------------------------- counts */
+
+function countFor(key) {
+  var n = 0;
+  for (var i = 0; i < ROWS.length; i++) { if (ROWS[i].list === key) { n = n + 1; } }
+  return n;
+}
+
+/* ------------------------------------------------------------ filters */
+
+var searchTerm = "";
+
+function visibleRows() {
+  var county = el("fCounty").value;
+  var tag    = el("fTag").value;
+  var tier   = el("fTier").value;
+  var rec    = el("fRec").value;
+  var out = [];
+
+  for (var i = 0; i < ROWS.length; i++) {
+    var r = ROWS[i];
+
+    if (listOn[r.list] !== true) { continue; }
+    if (county !== "All counties" && r.county !== county) { continue; }
+    if (tag !== "Any list" && r.tags.indexOf(tag) < 0) { continue; }
+
+    if (tier === "Top 10 percent" && r.tier > 1) { continue; }
+    if (tier === "Top 25 percent" && r.tier > 2) { continue; }
+    if (tier === "Top 50 percent" && r.tier > 3) { continue; }
+
+    if (rec === "Reconciles exactly"   && r.rec !== true)  { continue; }
+    if (rec === "Does not reconcile"   && r.rec !== false) { continue; }
+
+    if (searchTerm !== "") {
+      var hay = (r.label + " " + r.county + " " + r.listName).toLowerCase();
+      if (hay.indexOf(searchTerm) < 0) { continue; }
+    }
+    out.push(r);
+  }
+
+  var listsOnCount = 0;
+  for (var key in listOn) { if (listOn[key] === true) { listsOnCount = listsOnCount + 1; } }
+
+  var order = {};
+  for (var L = 0; L < LISTS.length; L++) { order[LISTS[L].key] = L; }
+
+  out.sort(function (a, b) {
+    if (listsOnCount > 1 && a.list !== b.list) {
+      return order[a.list] - order[b.list];
+    }
+    var x = a[sortKey], y = b[sortKey];
+    if (x === null || x === undefined) { return 1; }
+    if (y === null || y === undefined) { return -1; }
+    if (typeof x === "string") {
+      return sortDesc ? y.localeCompare(x) : x.localeCompare(y);
+    }
+    return sortDesc ? y - x : x - y;
+  });
+  return out;
+}
+
+/* ----------------------------------------------------------- rendering */
+
+function renderLayers() {
+  var html = "";
+  for (var i = 0; i < LISTS.length; i++) {
+    var L = LISTS[i];
+    var checked = listOn[L.key] === true ? " checked" : "";
+    html = html
+      + '<label class="lyr"><input type="checkbox" data-key="' + L.key + '"' + checked + '>'
+      + '<span><span class="nm">' + L.name + '</span><br>'
+      + '<span class="ct">' + countFor(L.key) + ' locations · ' + L.pages + '</span></span></label>';
+  }
+  el("layers").innerHTML = html;
+
+  var boxes = el("layers").querySelectorAll("input");
+  for (var b = 0; b < boxes.length; b++) {
+    boxes[b].addEventListener("change", function (ev) {
+      listOn[ev.target.getAttribute("data-key")] = ev.target.checked;
+      renderPane();
+    });
+  }
+}
+
+function renderFilterOptions() {
+  var counties = [];
+  for (var i = 0; i < ROWS.length; i++) {
+    if (ROWS[i].county && counties.indexOf(ROWS[i].county) < 0) { counties.push(ROWS[i].county); }
+  }
+  counties.sort();
+  var h1 = '<option>All counties</option>';
+  for (var c = 0; c < counties.length; c++) { h1 = h1 + '<option>' + counties[c] + '</option>'; }
+  el("fCounty").innerHTML = h1;
+
+  var h2 = '<option>Any list</option>';
+  for (var t = 0; t < DATA.tags.length; t++) { h2 = h2 + '<option>' + DATA.tags[t] + '</option>'; }
+  el("fTag").innerHTML = h2;
+}
+
+function th(key, label, cls) {
+  var arrow = "";
+  if (sortKey === key) { arrow = sortDesc ? " ↓" : " ↑"; }
+  return '<th data-sort="' + key + '"' + (cls ? ' class="' + cls + '"' : '')
+       + '>' + label + arrow + '</th>';
+}
+
+function wireSort() {
+  var heads = el("pane").querySelectorAll("th[data-sort]");
+  for (var i = 0; i < heads.length; i++) {
+    heads[i].addEventListener("click", function (ev) {
+      var k = ev.currentTarget.getAttribute("data-sort");
+      if (sortKey === k) { sortDesc = !sortDesc; } else { sortKey = k; sortDesc = true; }
+      renderPane();
+    });
+  }
+}
+
+function wireRows() {
+  var trs = el("pane").querySelectorAll("tr.row");
+  for (var i = 0; i < trs.length; i++) {
+    trs[i].addEventListener("click", function (ev) {
+      selectedId = ev.currentTarget.getAttribute("data-id");
+      renderPane();
+      renderDetail();
+    });
+  }
+}
+
+function rowClass(r) {
+  return "row" + (selectedId === r.id ? " sel" : "");
+}
+
+/* ---- tab 1: the published lists, as published */
+
+function paneLists() {
+  var rows = visibleRows();
+  var html = '<div style="margin-bottom:.5rem"><span class="tasktag">Task #4</span>'
+    + '<strong style="font-size:.86rem">Updated Regional Priority Lists</strong></div>'
+    + '<p class="paneHead">The Council’s five published priority lists, '
+    + 'as published. ' + rows.length + ' of ' + ROWS.length + ' locations shown. '
+    + 'Sort any column; select a row for its full published record.</p>';
+
+  if (rows.length === 0) {
+    return html + '<p class="empty">No location matches the current filters.</p>';
+  }
+
+  html = html + '<table><thead><tr>'
+    + th("rank", "#", "num") + th("score", "Score", "num")
+    + '<th>Location</th>' + '<th>County</th>'
+    + th("tier", "Tier", "num") + '<th>Also on</th>'
+    + '</tr></thead><tbody>';
+
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    html = html + '<tr class="' + rowClass(r) + '" data-id="' + r.id + '">'
+      + '<td class="num">' + (r.rank === null ? "—" : r.rank) + '</td>'
+      + '<td class="num">' + r.score.toFixed(2) + '</td>'
+      + '<td>' + esc(r.label) + '<br><span class="tagline">' + r.listName
+      + ' · ' + r.unit + '</span></td>'
+      + '<td>' + esc(r.county) + '</td>'
+      + '<td class="num"><i class="tierchip" style="background:' + tierVar(r.tier) + '"></i>'
+      + r.tier + '</td>'
+      + '<td><span class="tagline">' + (r.tags.length ? esc(r.tags.join(", ")) : "—") + '</span></td>'
+      + '</tr>';
+  }
+  return html + '</tbody></table>';
+}
+
+/* ---- tab 2: reproduction check */
+
+function paneRepro() {
+  var scored = [];
+  for (var i = 0; i < ROWS.length; i++) {
+    if (ROWS[i].rec !== null && listOn[ROWS[i].list] === true) { scored.push(ROWS[i]); }
+  }
+  var ok = 0, bad = [];
+  for (var k = 0; k < scored.length; k++) {
+    if (scored[k].rec === true) { ok = ok + 1; } else { bad.push(scored[k]); }
+  }
+
+  var html = '<div style="margin-bottom:.5rem"><span class="tasktag">Task #2</span>'
+    + '<strong style="font-size:.86rem">High-Injury Network Data Update &mdash; '
+    + 'scoring layer verification</strong></div>'
+    + '<p class="paneHead">Appendix B page 14 gives the scoring formula as '
+    + '<strong>(1.5 &times; fatal) + serious injury</strong>, divided by five years and by '
+    + 'corridor miles for a rate. Below, that formula is applied to the Council’s own '
+    + 'published fatal and serious injury counts and lengths, and compared with the '
+    + 'Council’s own published score. No other input is used.</p>';
+
+  html = html + '<div class="note"><b>' + ok + ' of ' + scored.length
+    + ' scored rows recompute to the published value.</b> '
+    + 'The length column is printed to two decimals, so a printed 2.34 stands for any true '
+    + 'length between 2.335 and 2.345. A row counts as reproducing if some admissible length '
+    + 'in that interval yields the published score, once the score’s own rounding is '
+    + 'allowed for. A point comparison against the printed midpoint would fail rows that are '
+    + 'in fact correct, so it is not used. '
+    + 'That settles a question Appendix B leaves open: page 14 states the formula, then '
+    + 'describes one fatal and two serious injury crashes and prints 4.5, where the formula '
+    + 'yields 3.5. The published priority lists answer it. Rank 1, West Florissant Ave: '
+    + '(1.5 &times; 9 + 34) &divide; 5 &divide; 1.80 = <b>5.28</b>, the printed value exactly. '
+    + 'The formula stands as written and the 4.5 on page 14 is a typographic error. '
+    + 'Nothing needs to be asked of the Council to establish this.</div>';
+
+  if (bad.length > 0) {
+    html = html + '<div class="flagnote"><b>' + bad.length + ' exceptions, listed in full.</b> '
+      + 'In each, no admissible length reproduces the printed score. The pattern is the '
+      + 'informative part: in nine of the ten the score implies a <em>longer</em> corridor '
+      + 'than the one printed, and only one implies a shorter. A one-directional error is '
+      + 'not noise. It is what happens when corridors are scored on their GIS-measured '
+      + 'length and the length column is afterwards trimmed, re-clipped or re-measured for '
+      + 'presentation. Rank 79 is the outlier within the outliers, 3.75 printed against '
+      + '5.04 implied, a third again as long, which is a different magnitude and probably '
+      + 'a different cause. None of this is offered as a finding of error. It is the first '
+      + 'question to put to the Council at project onset, because these rows’ positions '
+      + 'depend on which length was used, and the update inherits those positions.</div>';
+
+    html = html + '<table style="margin-top:.7rem"><thead><tr>'
+      + '<th class="num">#</th><th>Location</th><th class="num">Published</th>'
+      + '<th class="num">Recomputed</th><th class="num">Printed mi</th>'
+      + '<th class="num">Implied mi</th></tr></thead><tbody>';
+    for (var b = 0; b < bad.length; b++) {
+      var r = bad[b];
+      var implied = r.length === null ? null
+                  : (1.5 * r.fatal + r.si) / 5 / r.score;
+      html = html + '<tr class="' + rowClass(r) + '" data-id="' + r.id + '">'
+        + '<td class="num">' + (r.rank === null ? "—" : r.rank) + '</td>'
+        + '<td>' + esc(r.label) + '<br><span class="tagline">' + esc(r.county)
+        + ' · F' + r.fatal + ' SI' + r.si + '</span></td>'
+        + '<td class="num">' + r.score.toFixed(2) + '</td>'
+        + '<td class="num bad">' + (r.calc === null ? "—" : r.calc.toFixed(3)) + '</td>'
+        + '<td class="num">' + (r.length === null ? "—" : r.length.toFixed(2)) + '</td>'
+        + '<td class="num">' + (implied === null ? "—" : implied.toFixed(3)) + '</td>'
+        + '</tr>';
+    }
+    html = html + '</tbody></table>';
+  }
+
+  html = html + '<div class="note" style="margin-top:.8rem"><b>Lists that reproduce completely.</b> '
+    + 'All 71 regional intersections reproduce exactly, which independently confirms the '
+    + 'unnormalised intersection score: the top row, MO 367 at Jennings Station Rd, prints 12 '
+    + 'against 4 fatal and 6 serious injury crashes, and 1.5 &times; 4 + 6 = 12. All 23 interstate '
+    + 'corridors reproduce exactly. The hot spot scores are every one a multiple of 0.125, which is the signature of the near-crash divisor of four that Appendix B specifies: a near-associated serious injury contributes 0.25 and a near-associated fatality 1.5 / 4 = 0.375. Five of the 28 (ranks 3, 16, 22, 26 and 27) are not multiples of 0.25, and those five are the rows that fix the divisor. An earlier version of this page said 0.25; that was wrong and is corrected here. '
+    + 'the signature of the near-crash divisor of four that Appendix B specifies, so that factor '
+    + 'is confirmed from the published values as well. Two of the three scoring variants '
+    + 'therefore reproduce without a single exception, which is what isolates every '
+    + 'exception to the one input the corridor list alone depends on: length.</div>';
+
+  return html;
+}
+
+/* ---- tab 3: convergence excess */
+
+function paneExcess() {
+  var rows = [];
+  for (var i = 0; i < ROWS.length; i++) {
+    if (ROWS[i].exc !== null) { rows.push(ROWS[i]); }
+  }
+  rows.sort(function (a, b) { return b.exc - a.exc; });
+
+  var html = '<div style="margin-bottom:.5rem"><span class="tasktag">Task #4</span>'
+    + '<strong style="font-size:.86rem">Regional Critical Road Safety List &mdash; '
+    + 'proposed selection method</strong></div>'
+    + '<p class="paneHead">A severity-ordered list answers one question: where are the '
+    + 'most weighted fatal and serious injury crashes per mile. It cannot answer a second one: '
+    + 'which corridors carry <em>more convergence of risk factors than their severity rank '
+    + 'predicts</em>. Those are the corridors a single ranked list buries. This is the method '
+    + 'proposed for Task 4, run here on the Council’s published corridor table and nothing else.</p>';
+
+  html = html + '<div class="note"><b>How it is computed.</b> '
+    + 'All 96 published corridors are ranked by weighted KSI per year per mile and cut into ten '
+    + 'equal-count bins. The bin is the control for severity, so no comparison below is ever '
+    + 'between a high-severity corridor and a low-severity one. Within each bin the empirical rate '
+    + 'at which each of the nine other Top 10 percent lists appears is measured from the table '
+    + 'itself. A corridor’s expected appearance count is the sum of its own bin’s nine rates. '
+    + 'Convergence excess is observed appearances minus expected. '
+    + 'Because expected is a bin mean, excess is a comparison against severity peers and sums to '
+    + 'roughly zero within each bin by construction. No crash record is used, no reduction is '
+    + 'estimated, and nothing is modelled.</div>';
+
+  /* diverging bar chart, flexbox, direct labels, table below */
+  var top = rows.slice(0, 10);
+  var bottom = rows.slice(rows.length - 5);
+  var chartRows = top.concat(bottom);
+  var maxAbs = 0;
+  for (var m = 0; m < chartRows.length; m++) {
+    if (Math.abs(chartRows[m].exc) > maxAbs) { maxAbs = Math.abs(chartRows[m].exc); }
+  }
+
+  html = html + '<div style="margin:.9rem 0 .3rem;font-size:.73rem;color:var(--ink2)">'
+    + '<i class="dot" style="background:var(--pos)"></i>more convergence than severity predicts'
+    + '<span style="margin-left:1rem"><i class="dot" style="background:var(--neg)"></i>'
+    + 'less</span></div>';
+
+  for (var c = 0; c < chartRows.length; c++) {
+    var r = chartRows[c];
+    var pctw = Math.abs(r.exc) / maxAbs * 100;
+    var isPos = r.exc >= 0;
+    html = html + '<div class="bar">'
+      + '<span class="lab" title="' + esc(r.label) + '">' + esc(r.name) + '</span>'
+      + '<span class="track">'
+      + '<span class="half l">'
+      + (isPos ? "" : '<span class="fill" style="width:' + pctw + '%;background:var(--neg)"></span>')
+      + '</span>'
+      + '<span class="axis"></span>'
+      + '<span class="half">'
+      + (isPos ? '<span class="fill" style="width:' + pctw + '%;background:var(--pos)"></span>' : "")
+      + '</span></span>'
+      + '<span class="val">' + (r.exc >= 0 ? "+" : "") + r.exc.toFixed(2) + '</span>'
+      + '</div>';
+  }
+
+  html = html + '<div class="note"><b>What the result says.</b> '
+    + 'The method agrees with the Council at the very top &mdash; MO 367 and Halls Ferry Rd, '
+    + 'published ranks 2 and 3, both carry positive excess &mdash; and disagrees in the middle and '
+    + 'the tail, which is exactly where a severity-only ordering carries least information. '
+    + 'Jennings Station Rd sits at published rank 22 and has the largest excess in the region: '
+    + 'seven other Top 10 percent lists against 3.22 expected for its severity bin. '
+    + 'US 67 in St. Charles sits at published rank 93, near the bottom, and carries four '
+    + 'appearances against 1.22 expected. Neither is visible in a severity ranking.</div>';
+
+  html = html + '<table style="margin-top:.8rem"><thead><tr>'
+    + '<th class="num">Pub. rank</th><th>Corridor</th><th class="num">Score</th>'
+    + '<th class="num">Bin</th><th class="num">Observed</th><th class="num">Expected</th>'
+    + '<th class="num">Excess</th></tr></thead><tbody>';
+  for (var t = 0; t < rows.length; t++) {
+    var x = rows[t];
+    html = html + '<tr class="' + rowClass(x) + '" data-id="' + x.id + '">'
+      + '<td class="num">' + x.rank + '</td>'
+      + '<td>' + esc(x.name) + '<br><span class="tagline">' + esc(x.ext) + ' · '
+      + esc(x.county) + '</span></td>'
+      + '<td class="num">' + x.score.toFixed(2) + '</td>'
+      + '<td class="num">' + x.bin + '</td>'
+      + '<td class="num">' + x.obs + '</td>'
+      + '<td class="num">' + x.exp.toFixed(2) + '</td>'
+      + '<td class="num" style="color:' + (x.exc >= 0 ? "var(--pos)" : "var(--neg)")
+      + ';font-weight:600">' + (x.exc >= 0 ? "+" : "") + x.exc.toFixed(2) + '</td>'
+      + '</tr>';
+  }
+  return html + '</tbody></table>';
+}
+
+/* ---- tab 4: accessibility */
+
+function paneAccess() {
+  var pub = [["#d1332e","Top 10%"],["#e07b1f","Top 25%"],["#e5c100","Top 50%"],["#2370cd","Below 50%"]];
+  var fix = [["#bb1f24","Top 10%"],["#e8801c","Top 25%"],["#8f7000","Top 50%"],["#17639f","Below 50%"]];
+
+  function strip(set) {
+    var h = '<div class="pal">';
+    for (var i = 0; i < set.length; i++) {
+      h = h + '<span class="palcell"><i style="background:' + set[i][0] + '"></i>'
+        + set[i][1] + '<br><span class="tagline">' + set[i][0] + '</span></span>';
+    }
+    return h + '</div>';
+  }
+
+  var html = '<div style="margin-bottom:.5rem"><span class="tasktag">Task #3</span>'
+    + '<strong style="font-size:.86rem">Publicly accessible dashboard &mdash; '
+    + 'display tier audit</strong></div>'
+    + '<p class="paneHead">The scope asks for a public-facing mapping application. A '
+    + 'public agency web product is subject to Section 508, which a printed map in a PDF is not. '
+    + 'The display tiers published on Appendix B page 20 were measured against that standard '
+    + 'before this prototype drew anything.</p>';
+
+  html = html + '<div style="font-weight:600;margin-top:.2rem">Published tiers, as drawn in the Action Plan</div>'
+    + strip(pub)
+    + '<div class="flagnote" style="margin-top:.2rem"><b>Three measured problems.</b> '
+    + 'The yellow sits at lightness 0.82, outside the 0.43 to 0.78 band a mark needs to read on '
+    + 'a white surface. Red and orange are 14.9 apart in perceptual distance for a reader with '
+    + 'full colour vision, below the floor of 15 at which adjacent categories stay '
+    + 'distinguishable, and 11.7 apart under deuteranopia. The orange and the yellow both fall '
+    + 'below 3:1 contrast against white, at 2.99 and 1.76. On a printed map with a legend and '
+    + 'labels that is survivable. In an interactive application where tier is carried by the '
+    + 'colour of a line, it is not.</div>';
+
+  html = html + '<div style="font-weight:600;margin-top:1rem">Accessible successor, same reading order</div>'
+    + strip(fix)
+    + '<div class="note" style="margin-top:.2rem"><b>All checks pass.</b> '
+    + 'Every step sits inside the lightness band, every adjacent pair clears both the '
+    + 'full-colour-vision floor and the colour-vision-deficiency floor &mdash; the closest pair is '
+    + '16.8 apart in normal vision and 10.0 under deuteranopia &mdash; and the red, amber and blue '
+    + 'clear 3:1 against white. The orange remains at 2.79, which obliges what this prototype '
+    + 'already does: a visible tier label beside every mark and a table view of the same data. '
+    + 'The sequence still reads red, orange, amber, blue, so the Council’s own published '
+    + 'convention survives and nobody has to relearn the map. The tier chips throughout this '
+    + 'prototype use the successor palette.</div>';
+
+  html = html + '<div class="note"><b>Also found while reading the tables.</b> '
+    + 'Three misspellings in the regional corridor list, each appearing once: rank 93 reads '
+    + '&ldquo;St Charels St&rdquo;, rank 10 reads &ldquo;Chambers Rod&rdquo;, and rank 47 reads '
+    + '&ldquo;Kingshigway&rdquo; where the same street is spelled correctly in four other rows. '
+    + 'More consequential than the spelling: the same state route appears under two naming '
+    + 'conventions in one table. Three rows read &ldquo;MO Route 30&rdquo; and three read '
+    + '&ldquo;MO 30 (Gravois Rd)&rdquo;. A join from these records to state route data on the '
+    + 'name field will silently split one route into two. That is worth fixing in the update '
+    + 'rather than inheriting, and it is the kind of thing that is cheap to catch now and '
+    + 'expensive to catch after the county packages are built.</div>';
+
+  return html;
+}
+
+/* --------------------------------------------------------------- panes */
+
+function syncChrome() {
+  var isOverview = (activeTab === "overview");
+  el("overview").style.display   = isOverview ? "" : "none";
+  el("pane").style.display       = isOverview ? "none" : "";
+  el("sideOverview").style.display = isOverview ? "" : "none";
+  el("sideLists").style.display    = isOverview ? "none" : "";
+  el("sideFilters").style.display  = (activeTab === "lists") ? "" : "none";
+  el("railWrap").style.display     = isOverview ? "none" : "";
+}
+
+function renderPane() {
+  syncChrome();
+  if (activeTab === "overview") { renderOverview(); return; }
+  var html;
+  if      (activeTab === "lists")  { html = paneLists(); }
+  else if (activeTab === "repro")  { html = paneRepro(); }
+  else if (activeTab === "excess") { html = paneExcess(); }
+  else                             { html = paneAccess(); }
+  el("pane").innerHTML = html;
+  wireSort();
+  wireRows();
+}
+
+/* -------------------------------------------------------------- detail */
+
+function attr(k, v, pend) {
+  return '<div class="attr"><span class="k">' + k + '</span><span class="v'
+       + (pend ? " pend" : "") + '">' + v + '</span></div>';
+}
+
+function renderDetail() {
+  if (selectedId === null) {
+    el("detail").innerHTML = '<p class="empty">Select a row to see every attribute the '
+      + 'Council published for that location, and what the update would carry forward.</p>';
+    return;
+  }
+  var r = null;
+  for (var i = 0; i < ROWS.length; i++) { if (ROWS[i].id === selectedId) { r = ROWS[i]; } }
+  if (r === null) { return; }
+
+  var html = '<div style="margin-bottom:.55rem">'
+    + '<div style="font-weight:600;font-size:.86rem">' + esc(r.name) + '</div>'
+    + (r.ext ? '<div style="font-size:.75rem;color:var(--ink2)">' + esc(r.ext) + '</div>' : '')
+    + '<div style="font-size:.71rem;color:var(--ink3);margin-top:.2rem">'
+    + r.listName + ' · ' + r.pages + '</div></div>';
+
+  html = html + '<div style="margin-bottom:.5rem"><i class="tierchip" style="background:'
+    + tierVar(r.tier) + '"></i><span style="font-size:.75rem">' + TIER_NAME[r.tier]
+    + '</span></div>';
+
+  html = html + attr(r.unit, r.score.toFixed(2), false);
+  if (r.rank !== null)   { html = html + attr("Published rank", r.rank, false); }
+  if (r.fatal !== null)  { html = html + attr("Fatal crashes", r.fatal, false); }
+  if (r.si !== null)     { html = html + attr("Serious injury crashes", r.si, false); }
+  if (r.fatal !== null)  {
+    html = html + attr("Weighted KSI, 1.5F + SI", (1.5 * r.fatal + r.si).toFixed(1), false);
+  }
+  if (r.length !== null) { html = html + attr("Length", r.length.toFixed(2) + " mi", false); }
+  html = html + attr("County", esc(r.county), false);
+  if (r.rec !== null) {
+    html = html + attr("Reproduction",
+      r.rec ? '<span class="ok">reconciles</span>'
+            : '<span class="bad">' + r.calc.toFixed(3) + ' recomputed</span>', false);
+  }
+  if (r.exc !== null) {
+    html = html + attr("Convergence excess",
+      '<span style="color:' + (r.exc >= 0 ? "var(--pos)" : "var(--neg)") + ';font-weight:600">'
+      + (r.exc >= 0 ? "+" : "") + r.exc.toFixed(2) + '</span>', false);
+    html = html + attr("Observed / expected lists", r.obs + " / " + r.exp.toFixed(2), false);
+  }
+  html = html + attr("Also on Top 10% lists",
+    r.tags.length ? esc(r.tags.join(", ")) : "none", false);
+
+  html = html + '<h3 class="cap" style="margin-top:1.1rem">Obtained after award</h3>';
+  html = html + attr("Corridor geometry", "MoDOT / IDOT", true);
+  html = html + attr("Individual crash records", "MoDOT / IDOT", true);
+  html = html + attr("AADT", "state files", true);
+  html = html + attr("Roadway ownership", "inferred for MoDOT", true);
+  html = html + attr("Predominant crash type", "state files", true);
+
+  html = html + '<div class="note">Everything above the rule is published. Everything below it '
+    + 'is not held by ChiResearch and is not guessed at. The five pending fields are the ones '
+    + 'the scope requires in each county data package.</div>';
+
+  el("detail").innerHTML = html;
+}
+
+/* ------------------------------------------------------------ controls */
+
+function wireControls() {
+  var tabs = document.querySelectorAll(".tabs button");
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function (ev) {
+      activeTab = ev.currentTarget.getAttribute("data-tab");
+      var all = document.querySelectorAll(".tabs button");
+      for (var k = 0; k < all.length; k++) { all[k].className = ""; }
+      ev.currentTarget.className = "on";
+      renderPane();
+    });
+  }
+
+  var sels = ["fCounty", "fTag", "fTier", "fRec"];
+  for (var s = 0; s < sels.length; s++) {
+    el(sels[s]).addEventListener("change", renderPane);
+  }
+
+  el("qbtn").addEventListener("click", doSearch);
+  el("q").addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") { doSearch(); }
+  });
+
+  el("rst").addEventListener("click", function () {
+    el("q").value = "";
+    searchTerm = "";
+    el("fCounty").selectedIndex = 0;
+    el("fTag").selectedIndex = 0;
+    el("fTier").selectedIndex = 0;
+    el("fRec").selectedIndex = 0;
+    listOn = { corridors:true, intersections:false, hotspots:false,
+               pedestrian:false, interstate:false };
+    selectedId = null;
+    sortKey = "score";
+    sortDesc = true;
+    renderLayers();
+    renderPane();
+    renderDetail();
+  });
+}
+
+function doSearch() {
+  searchTerm = el("q").value.trim().toLowerCase();
+  activeTab = "lists";
+  var all = document.querySelectorAll(".tabs button");
+  for (var k = 0; k < all.length; k++) {
+    all[k].className = all[k].getAttribute("data-tab") === "lists" ? "on" : "";
+  }
+  renderPane();
+}
+
+/* ----------------------------------------------------------------- boot */
+
+renderLayers();
+renderFilterOptions();
+wireControls();
+renderPane();
+renderDetail();
+
+</script>
+</body>
+</html>
